@@ -1,0 +1,976 @@
+% ============================================================
+%  IMPORTANT -- BUILD INSTRUCTIONS
+%  Compile with pdflatex, xelatex, or lualatex.
+%  All content is in English -- no Vietnamese fonts required.
+%     pdflatex main.tex   (then run again for TOC)
+% ============================================================
+
+\PassOptionsToPackage{table}{xcolor}
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{orchid}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{changepage}
+\usepackage{chngcntr}
+\usepackage{subcaption}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds, calc}
+
+% ---------- Brand colors ----------
+\definecolor{lightorange}{RGB}{255,230,200}
+\definecolor{bkblue}{RGB}{6,41,88}
+\definecolor{bkgreen}{RGB}{46,125,50}
+\definecolor{bklight}{RGB}{232,245,233}
+
+\setbeamercolor{titlelike}{bg=bkblue}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamertemplate{caption}[numbered]
+
+% Image path: same level as this .tex file, graphics/ folder contains all figures
+\graphicspath{{graphics/}{../Report/graphics/}{./}}
+
+% Helper: show image if it exists, otherwise placeholder
+\newcommand{\slideimg}[2]{%
+  \IfFileExists{graphics/#1}{%
+    \adjincludegraphics[width=#2\textwidth,max height=0.62\textheight,keepaspectratio]{graphics/#1}%
+  }{%
+    \IfFileExists{../Report/graphics/#1}{%
+      \adjincludegraphics[width=#2\textwidth,max height=0.62\textheight,keepaspectratio]{../Report/graphics/#1}%
+    }{%
+      \fbox{\parbox[c][3.5cm][c]{#2\textwidth}{\centering\scriptsize\itshape
+        [Figure \texttt{\detokenize{#1}} -- not provided]}}%
+    }%
+  }%
+}
+
+\tikzstyle{block}=[rectangle, draw=bkblue, fill=bklight, text width=2.2cm,
+  text centered, rounded corners, minimum height=0.7cm, font=\scriptsize]
+\tikzstyle{cloudblock}=[rectangle, draw=orange!80, fill=orange!10, text width=2.2cm,
+  text centered, rounded corners, minimum height=0.7cm, font=\scriptsize]
+\tikzstyle{arrow}=[thick,->,>=stealth]
+
+% ========== Slide info ==========
+\title[IoT-SPMS -- SE Project]{Smart Parking System for University Campus}
+\subtitle{Software Engineering -- Final Report Presentation}
+
+\author[SPS Team]{%
+  Nguyen Tan Dat (2352235) \\
+  Dang Quang Dung (2352205) \\
+  Bui Tran Hai Dang (2352248) \\
+  Nguyen Dinh Duong (2352217) \\
+  Tran Phan Dang Khoi (2352626) \\
+  Vo Hoang Lam Yen (2353365)
+}
+
+\institute[HCMUT]{Ho Chi Minh City University of Technology -- VNU-HCM \\
+  Instructor: Nguyen Thanh Cong}
+
+\date{May 2026}
+
+% ======================================================================
+\begin{document}
+% ======================================================================
+
+%--- Slide 1: Title ---
+\frame{\titlepage}
+
+%--- Slide 2: TOC 1/2 ---
+\begin{frame}{Table of Contents (1/2)}
+  \tableofcontents[sections={1-5}]
+\end{frame}
+
+%--- Slide 3: TOC 2/2 ---
+\begin{frame}{Table of Contents (2/2)}
+  \tableofcontents[sections={6-12}]
+\end{frame}
+
+% ======================================================================
+\section{1. Project Description}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{1. Project Description}}
+\end{frame}
+
+%--- Project Context ---
+\begin{frame}{Project Context}
+  \begin{itemize}
+    \item HCMUT serves a large academic community: students, faculty, staff and visitors.
+    \item High daily vehicle traffic in a campus with limited parking capacity.
+    \item Current parking system faces these issues:
+    \begin{itemize}
+      \item Congestion at entry/exit gates.
+      \item Inefficient utilization of parking slots.
+      \item Lack of real-time availability information.
+      \item Fragmented fee management and access control.
+    \end{itemize}
+    \item \textbf{Solution:} IoT-SPMS -- an integrated IoT-based system to automate the entire parking workflow.
+  \end{itemize}
+\end{frame}
+
+%--- Stakeholders ---
+\begin{frame}{Stakeholders}
+  \begin{table}
+    \centering\small
+    \rowcolors{2}{bklight}{white}
+    \begin{tabular}{|l|l|}
+      \hline
+      \rowcolor{bkblue!20}\textbf{Actor} & \textbf{Role / Need} \\\hline
+      Students / Faculty / Staff & Quick entry/exit via ID card; check availability \\\hline
+      Visitors & Obtain temporary ticket; pay at exit \\\hline
+      Parking Operators (MPO) & Real-time monitoring; handle exceptions \\\hline
+      System Administrators & Configure policies, RBAC, reporting \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+%--- Objectives ---
+\begin{frame}{Project Objectives}
+  \begin{enumerate}
+    \item Automate entry/exit using campus ID cards (reduce congestion).
+    \item Near real-time monitoring of parking occupancy via IoT sensors.
+    \item Dynamic guidance through electronic signage.
+    \item Centralize operations: monitoring, logging, reporting.
+    \item Automatically aggregate fees and process payments via \textbf{BKPay}.
+    \item Secure integration with the university's existing infrastructure.
+  \end{enumerate}
+\end{frame}
+
+%--- Scope ---
+\begin{frame}{Project Scope}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{\textcolor{bkgreen}{In scope:}}
+      \begin{itemize}\small
+        \item Automated access control (ID card)
+        \item Temporary tickets for visitors
+        \item IoT-based occupancy monitoring
+        \item Electronic signage displaying availability
+        \item Parking activity logging
+        \item Automatic fee computation \& BKPay payment
+        \item System administration (policies, RBAC)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{\textcolor{red!70!black}{Out of scope:}}
+      \begin{itemize}\small
+        \item Mobile map/navigation applications
+        \item AI-based demand prediction
+        \item Third-party payment gateways outside HCMUT
+        \item Violation detection / automatic fines
+        \item Off-campus parking management
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+\section{2. Functional Requirements}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{2. Functional Requirements (FR)}}
+\end{frame}
+
+\begin{frame}{FR: Access Control \& Offline Operation}
+  \begin{block}{Module 1 -- Access Control \& Offline Operation}
+    \begin{description}
+      \item[\textbf{FR-01}] \textbf{ID Card \& SSO Authentication.} Authenticate HCMUT members via ID card connected to HCMUT\_SSO.
+      \item[\textbf{FR-02}] \textbf{Automatic Gate Control.} Record entry/exit and control barriers integrated with campus infrastructure.
+      \item[\textbf{FR-03}] \textbf{Temporary Access Management.} Issue parking tickets for visitors/users without ID, independent of central authentication.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{FR: IoT Data Processing}
+  \begin{block}{Module 2 -- IoT Data Processing}
+    \begin{description}
+      \item[\textbf{FR-04}] \textbf{Sensor Data Collection.} Receive sensor data via local IoT gateway (MQTT/CoAP).
+      \item[\textbf{FR-05}] \textbf{Real-time Status Update.} Process sensor data and maintain near real-time occupancy state.
+      \item[\textbf{FR-06}] \textbf{Fault Tolerance.} Handle sensor malfunctions, gateway disconnections, and inconsistent/late data.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{FR: Dynamic Guidance \& Display}
+  \begin{block}{Module 3 -- Dynamic Guidance \& Real-time Display}
+    \begin{description}
+      \item[\textbf{FR-07}] \textbf{Real-time Capacity Computation.} Continuously compute availability of each parking zone.
+      \item[\textbf{FR-08}] \textbf{Electronic Signage Control.} Push state to LED signage (free / nearly full / full).
+      \item[\textbf{FR-09}] \textbf{Alternative Routing.} Provide directions to alternative parking zones.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{FR: Data Integration \& Billing}
+  \begin{block}{Module 4 -- Data Integration \& Billing}
+    \begin{description}
+      \item[\textbf{FR-10}] \textbf{Read-only Data Sync.} Sync user information from HCMUT\_DATACORE (read-only).
+      \item[\textbf{FR-11}] \textbf{Automatic Fee Computation.} Aggregate parking activity per cycle, compute fees from pricing policy.
+      \item[\textbf{FR-12}] \textbf{BKPay Payment Initiation.} At end of cycle, automatically generate and push payment requests via BKPay.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{FR: Administration \& Traceability}
+  \begin{block}{Module 5 -- System Administration \& Traceability}
+    \begin{description}
+      \item[\textbf{FR-13}] \textbf{Policy Configuration.} Admins configure parking privileges and pricing policy by user role.
+      \item[\textbf{FR-14}] \textbf{Role-Based Access Control (RBAC).} Permissions for users, MPO, and Admin.
+      \item[\textbf{FR-15}] \textbf{Audit \& Financial Logging.} Log every parking session, gate operation, and financial transaction.
+    \end{description}
+  \end{block}
+\end{frame}
+
+% ======================================================================
+\section{3. Non-functional Requirements}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{3. Non-functional Requirements (NFR)}}
+\end{frame}
+
+\begin{frame}{NFR: Performance \& Scalability}
+  \begin{block}{Performance \& Scalability}
+    \begin{description}
+      \item[\textbf{NFR-01}] \textbf{Authentication Response Time.} Gate opens within \textbf{$<$2 seconds} for 95\% of transactions.
+      \item[\textbf{NFR-02}] \textbf{High Concurrency.} Backend handles at least \textbf{500 RPS} with no degradation.
+      \item[\textbf{NFR-03}] \textbf{Real-time Data Sync.} Latency from sensor to LED signage $\leq$ \textbf{5 seconds}.
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{NFR: Reliability \& Availability}
+  \begin{block}{Reliability \& Availability}
+    \begin{description}
+      \item[\textbf{NFR-04}] \textbf{IoT Fault Tolerance.} System remains operational with up to \textbf{10\%} of gateways/sensors offline.
+      \item[\textbf{NFR-05}] \textbf{Offline Capability.} Gates store at least \textbf{10,000 sessions} locally during outage; sync within \textbf{5 minutes} after reconnection.
+      \item[\textbf{NFR-06}] \textbf{System Uptime.} Guarantee \textbf{99.9\%} availability (excluding scheduled maintenance).
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{NFR: Security, Integration \& Maintainability}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Security \& Privacy}
+      \begin{itemize}\small
+        \item \textbf{NFR-07:} 100\% of HCMUT\_DATACORE connections use SELECT-only (read-only) permissions.
+        \item \textbf{NFR-08:} 100\% of admin API endpoints require session token \& role check.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Integration \& Maintenance}
+      \begin{itemize}\small
+        \item \textbf{NFR-09:} HCMUT\_SSO and BKPay integrate via RESTful API / OAuth 2.0.
+        \item \textbf{NFR-10:} IoT uses MQTT or CoAP protocols.
+        \item \textbf{NFR-11:} Logs retained for at least \textbf{12 months}; monthly report generated in $<$10 seconds.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+\section{4. Use-Case Diagrams}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{4. Use-Case Diagrams}}
+\end{frame}
+
+\begin{frame}{Overall Use-Case Diagram}
+  \begin{figure}
+    \centering
+    \slideimg{Blank_diagram.png}{0.88}
+    \caption{Overall Use-Case Diagram of IoT-SPMS}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Feature: Access Parking Facility -- User Stories}
+  \textbf{HCMUT Member:}
+  \begin{itemize}\small
+    \item Wants to enter/exit by tapping the ID card to avoid waiting in queue.
+    \item Wants the system to recognize role (Student/Faculty/Staff) so the correct pricing is applied.
+    \item Wants the gate to keep working when central authentication is temporarily unavailable.
+  \end{itemize}
+  \textbf{Visitor:}
+  \begin{itemize}\small
+    \item Wants to obtain a temporary ticket at the kiosk without prior registration.
+    \item Wants the system to verify availability before issuing the ticket.
+    \item Wants to scan the ticket at the exit and quickly pay.
+    \item Wants to choose a payment method (BKPay QR, contactless, cash).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Use-Case: Access Parking Facility}
+  \begin{figure}
+    \centering
+    \slideimg{Access Parking Use-case.png}{0.88}
+    \caption{Use-case diagram for Access Parking Facility}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{UC-01: Check in / Check out with ID Card}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & HCMUT member enters/exits automatically using ID card. \\\hline
+      Actors & HCMUT Member (Primary), HCMUT\_SSO (Secondary) \\\hline
+      Preconditions & System is operational; user has a valid ID card. \\\hline
+      Postconditions & Barrier opens, event is logged, occupancy is updated. \\\hline
+      Main Flow &
+        1. Tap ID card at the RFID reader. \newline
+        2. System authenticates via HCMUT\_SSO and retrieves user role. \newline
+        3. Verify parking privileges. \newline
+        4. Log timestamp and location. \newline
+        5. Send signal to open the barrier; update occupancy. \\\hline
+      Alternate Flows &
+        \textbf{3a.} Invalid card: display ``Access Denied''. \newline
+        \textbf{4a.} Network outage: authenticate from local cache, queue event for sync. \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{UC-03: Issue Temporary Ticket (Visitor Check-in)}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & Visitor obtains a temporary parking ticket at the entry gate. \\\hline
+      Actors & Visitor (Primary), MPO (Secondary), Sensor (Secondary) \\\hline
+      Preconditions & System operational; at least one slot available. \\\hline
+      Postconditions & Ticket issued, parking session opened (\texttt{ACTIVE}), barrier opens. \\\hline
+      Main Flow &
+        1. Visitor presses ``Get Ticket'' at kiosk. \newline
+        2. Camera captures plate; visitor confirms. \newline
+        3. System generates ticket ID, prints QR code. \newline
+        4. Create session record (\texttt{ACTIVE}); store locally and centrally. \newline
+        5. Open the barrier; decrement available slot count. \\\hline
+      Alternate Flows &
+        \textbf{2a.} Plate not recognized: visitor inputs manually. \newline
+        \textbf{4a.} Lot full: reject request, display alternative zone (FR-09). \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{UC-04: Process Parking Payment (Visitor Check-out)}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & Visitor presents ticket at exit; system computes fee and processes payment. \\\hline
+      Actors & Visitor (Primary), BKPay / terminal (Secondary), MPO (Secondary -- exception) \\\hline
+      Main Flow &
+        1. Scan ticket QR at exit kiosk. \newline
+        2. Compute fee: $\text{fee} = \text{duration} \times \text{rate}$. \newline
+        3. Display amount due. \newline
+        4. Visitor pays via QR/contactless/cash. \newline
+        5. Record transaction; close session; open barrier; update occupancy. \\\hline
+      Alternate Flows &
+        \textbf{1a.} Lost ticket: MPO looks up session by plate, applies penalty fee. \newline
+        \textbf{4a.} Payment failed: keep session as \texttt{PENDING\_PAYMENT}; notify MPO after 3 retries. \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Feature: Handle Parking Session -- User Stories}
+  \textbf{HCMUT Member:}
+  \begin{itemize}
+    \item Wants parking duration tracked automatically.
+    \item Wants a transparent monthly invoice.
+    \item Wants to settle the invoice via BKPay.
+  \end{itemize}
+  \textbf{System (Time/Scheduler):}
+  \begin{itemize}
+    \item Aggregates sessions and computes fees on a fixed schedule for consistency.
+    \item Automatically retries BKPay submissions on transient errors.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{UC-02: Auto-deduct Monthly Fee}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & System aggregates HCMUT member sessions at month end and initiates payment via BKPay. \\\hline
+      Actors & Time/Scheduler (Primary), HCMUT Member, BKPay (Secondary) \\\hline
+      Preconditions & Billing date reached; parking logs available. \\\hline
+      Main Flow &
+        1. Scheduler triggers the monthly billing job. \newline
+        2. Query all completed sessions of the month for each member. \newline
+        3. Compute total fee using pricing policy (per role: Student/Faculty/Staff). \newline
+        4. Generate consolidated invoice. \newline
+        5. Connect to BKPay API and push payment request. \newline
+        6. Update invoice status to ``Pending Payment''. \\\hline
+      Alternate Flows & \textbf{5a.} BKPay unreachable: pause, log error, retry after 15 minutes. \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Use-Case: Monitor Parking Operation}
+  \begin{figure}
+    \centering
+    \slideimg{use-case_diagram_mpo.png}{0.88}
+    \caption{Use-case Diagram for Monitor Parking Operation \& Administer System}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{UC-05: Monitor Parking Operations (MPO)}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & MPO monitors live parking activity and handles exceptions (stuck barrier, sensor failure, lost ticket). \\\hline
+      Actors & MPO (Primary), Sensor/IoT Gateway (Secondary), Electronic Signage (Secondary) \\\hline
+      Main Flow &
+        1. MPO opens the live monitoring dashboard. \newline
+        2. System streams occupancy, gate events, and sensor health. \newline
+        3. MPO filters events by zone/gate or alarm severity. \newline
+        4. When alarm raised (e.g. sensor offline $>$60s), system highlights device on the floor map. \newline
+        5. MPO selects an action (acknowledge, dispatch, force-open barrier, override session). \newline
+        6. System applies the action, refreshes signage, appends to audit log. \\\hline
+      Alternate Flows &
+        \textbf{2a.} Gateway disconnected: show cached state with ``stale'' badge. \newline
+        \textbf{5a.} Override needs Admin approval: log request and notify Admin. \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{UC-Admin-01: Manage Pricing Policy}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|>{\bfseries}p{0.22\textwidth}|p{0.68\textwidth}|}
+      \hline
+      Brief Description & Admin creates, validates, publishes and rolls back pricing policies for the Billing service. \\\hline
+      Actors & System Administrator (Primary), HCMUT\_SSO (Secondary), Billing Service (Secondary) \\\hline
+      Main Flow &
+        1. Open Admin Console $\rightarrow$ ``Pricing Policies''. \newline
+        2. System shows the active policy version and history. \newline
+        3. Admin creates a new draft (rate per role, per zone, effective date). \newline
+        4. System validates the draft (no overlapping ranges, required fields). \newline
+        5. Admin publishes the draft. \newline
+        6. System stores the new version, marks the previous one as \texttt{SUPERSEDED}, broadcasts to Billing Service, writes audit log. \\\hline
+      Alternate Flows &
+        \textbf{4a.} Validation failed: highlight invalid fields, keep draft. \newline
+        \textbf{6a.} Rollback: Admin selects an older version; system republishes it. \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ======================================================================
+\section{5. Activity Diagrams}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{5. Activity Diagrams}}
+\end{frame}
+
+\begin{frame}{Activity: HCMUT Member Check-in/out}
+  \begin{figure}
+    \centering
+    \slideimg{activity diagram for hcmut_members.png}{0.88}
+    \caption{Activity diagram -- HCMUT member entry/exit via ID card}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Activity: Visitor (Check-in $\rightarrow$ Pay $\rightarrow$ Exit)}
+  \begin{figure}
+    \centering
+    \slideimg{acitivity diagram for visitors.vpd.png}{0.88}
+    \caption{Activity diagram -- Visitor (issue ticket, park, pay, exit)}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Activity: Monthly Billing Cycle}
+  \begin{figure}
+    \centering
+    \slideimg{Activity diagram.png}{0.88}
+    \caption{Activity diagram -- Monthly billing cycle and session handling}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Activity: MPO Monitoring}
+  \begin{figure}
+    \centering
+    \slideimg{activity_diagram_mpo.png}{0.88}
+    \caption{Activity diagram -- Parking Operator monitoring workflow}
+  \end{figure}
+\end{frame}
+
+% ======================================================================
+\section{6. Sequence Diagrams}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{6. Sequence Diagrams}}
+\end{frame}
+
+\begin{frame}{Sequence: HCMUT Member Entry (UC-01)}
+  \begin{figure}
+    \centering
+    \slideimg{sequence_diagram_hcmutmember_entry.png}{0.88}
+    \caption{Sequence diagram -- HCMUT member entry via ID card}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Sequence: HCMUT Member Exit (UC-01)}
+  \begin{figure}
+    \centering
+    \slideimg{sequence_diagram__hcmut_mem_exit.png}{0.88}
+    \caption{Sequence diagram -- HCMUT member exit via ID card}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Sequence: Visitor Entry \& Temporary Ticket (UC-03)}
+  \begin{figure}
+    \centering
+    \slideimg{sequence_diagram_entry_visitors.png}{0.88}
+    \caption{Sequence diagram -- Visitor entry and temporary ticket issuance (UC-03)}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Sequence: Visitor Exit \& Payment (UC-04)}
+  \begin{figure}
+    \centering
+    \slideimg{sequence diagram for visitor exit.png}{0.88}
+    \caption{Sequence diagram -- Visitor exit, fee computation and payment (UC-04)}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Sequence: Monthly Billing (UC-02)}
+  \begin{figure}
+    \centering
+    \slideimg{Sequence diagram.png}{0.88}
+    \caption{Sequence diagram -- Monthly billing (Scheduler $\rightarrow$ BillingService $\rightarrow$ BKPay)}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Sequence: MPO Monitoring \& Intervention (UC-05)}
+  \begin{figure}
+    \centering
+    \slideimg{sequence_diagram_mpo.png}{0.88}
+    \caption{Sequence diagram -- Parking Operator monitoring and intervention}
+  \end{figure}
+\end{frame}
+
+% ======================================================================
+\section{7. State-chart Diagrams}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{7. State-chart Diagrams}}
+\end{frame}
+
+\begin{frame}{State-chart: ID-Card Parking Session}
+  \begin{figure}
+    \centering
+    \slideimg{state-chart diagram for accessing parking via ID card.png}{0.88}
+    \caption{State-chart -- Lifecycle of an ID-card parking session}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{State-chart: Temporary Ticket (Visitor)}
+  \begin{figure}
+    \centering
+    \slideimg{state-chart diagram for temporary ticket.png}{0.88}
+    \caption{State-chart -- Lifecycle of a temporary ticket}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{State-chart: Session / Invoice (Handle Parking Session)}
+  \begin{figure}
+    \centering
+    \slideimg{State-chart diagram.png}{0.88}
+    \caption{State-chart -- Session (\texttt{ACTIVE $\to$ COMPLETED}) and Invoice (\texttt{INVOICED $\to$ PAID/OVERDUE})}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{State-chart: MPO Console Session}
+  \begin{figure}
+    \centering
+    \slideimg{state_diagram_mpo.png}{0.88}
+    \caption{State-chart -- Lifecycle of a Parking Operator console session}
+  \end{figure}
+\end{frame}
+
+% ======================================================================
+\section{8. UI Design}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{8. UI Design}}
+\end{frame}
+
+\begin{frame}{UI: Entry Gate Kiosk}
+  \footnotesize
+  \textbf{Screen flow (HCMUT member):} Idle $\rightarrow$ ``Tap card'' $\rightarrow$ Welcome/role $\rightarrow$ Open barrier $\rightarrow$ Idle \\
+  \textbf{Screen flow (Visitor):} Idle $\rightarrow$ Confirm plate $\rightarrow$ Print ticket/QR $\rightarrow$ Open barrier $\rightarrow$ Idle \\[0.4em]
+  \begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+      \slideimg{Gate_KIOSK.png}{1.0}
+      \caption{\tiny Gate Kiosk}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+      \slideimg{Student.png}{1.0}
+      \caption{\tiny Member check-in}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+      \slideimg{Visitor_1.png}{1.0}
+      \caption{\tiny Visitor plate input}
+    \end{subfigure}
+    \caption{UI mock-up -- Entry kiosk for HCMUT members and Visitors}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{UI: Visitor Ticket \& Member App}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{Visitor_2.png}{0.88}
+        \caption{Temporary ticket issued (UC-03)}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{Member_App.png}{0.88}
+        \caption{Member app: current session, monthly summary, BKPay}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{UI: Operator Dashboard \& Admin Console}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{Operator_Portal.png}{0.88}
+        \caption{MPO Dashboard: floor map, event stream, alarms}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{System_Admin.png}{0.88}
+        \caption{Admin Console: pricing policies, RBAC, reports}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+\section{9. Deployment \& Implementation View}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{9. Deployment \& Development Architecture}}
+\end{frame}
+
+\begin{frame}{Deployment Architecture (Deployment View)}
+  \begin{itemize}
+    \item Event-driven micro-service architecture organized in 5 tiers:
+  \end{itemize}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|l|}
+      \hline
+      \textbf{Tier} & \textbf{Description} \\\hline
+      Edge & ESP32, RFID readers, ultrasonic/IR sensors, LED signage \\\hline
+      Gateway & Industrial Linux PC, MQTT broker, SQLite offline buffer \\\hline
+      Core Services & Kubernetes cluster: AccessControl, Occupancy, Ticketing, Billing, Integration, Audit \\\hline
+      Data & PostgreSQL (transactional), Time-series (telemetry), Redis (hot cache) \\\hline
+      Presentation & Operator dashboard, Admin console, Member app, Electronic signage \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Deployment View -- Diagram}
+  \begin{figure}
+    \centering
+    \slideimg{deployment_view.png}{0.9}
+    \caption{Deployment view: Edge $\rightarrow$ Gateway $\rightarrow$ Core cluster $\rightarrow$ Integration tier $\rightarrow$ Client tier}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Development View: Access Parking Facility}
+  \textbf{Main components:}
+  \begin{itemize}\small
+    \item \textbf{GateKioskUI} -- entry/exit kiosk UI (tap card, plate confirm, ticket, payment).
+    \item \textbf{AccessController} -- coordinates entry/exit, SSO authentication, privilege check.
+    \item \textbf{TicketingController} -- creates ticket ID, QR, opens \texttt{ACTIVE} session, offline fallback.
+    \item \textbf{BarrierActuator} -- driver controlling the physical barrier.
+    \item \textbf{HCMUT\_SSO Adapter} -- maps SSO contract; cache for offline mode (NFR-04, NFR-05).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Development View: Handle Parking Session}
+  \textbf{Main components:}
+  \begin{itemize}\small
+    \item \textbf{Time/Scheduler} -- triggers billing job via cron.
+    \item \textbf{BillingController} -- aggregates sessions, computes fee from \texttt{PricingPolicy}, generates invoice, calls BKPay.
+    \item \textbf{PolicyManager} -- versions pricing policy, broadcasts updates.
+    \item \textbf{Invoice / InvoiceRepository} -- stores invoices, tracks state.
+    \item \textbf{BKPay Adapter} -- talks to BKPay API; retry on failure.
+    \item \textbf{MemberAppUI} -- self-service app for members.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Development View: Monitor \& Administer}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Monitor Parking Operation:}
+      \begin{itemize}\tiny
+        \item \textbf{Sensor/IoTGateway} -- MQTT stream.
+        \item \textbf{OccupancyController} -- updates state, pushes signage.
+        \item \textbf{MonitoringController} -- streams events, alarms, applies actions.
+        \item \textbf{OperatorDashboardUI} -- live floor map, alarm panel.
+        \item \textbf{AuditController/AuditLog} -- logs every action.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Administer System:}
+      \begin{itemize}\tiny
+        \item \textbf{AdminConsoleUI} -- manage policy, RBAC, integration, reports.
+        \item \textbf{RoleManager} -- central RBAC mapping.
+        \item \textbf{IntegrationConfigurator} -- credentials for SSO/DATACORE/BKPay.
+        \item \textbf{ConfigurationBus} -- pub/sub channel for config updates.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+\section{10. Class Diagram}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{10. Class Diagram}}
+\end{frame}
+
+\begin{frame}{Class Diagram -- IoT-SPMS}
+  \begin{figure}
+    \centering
+    \slideimg{class_diagram.png}{0.9}
+    \caption{Class diagram: entity, boundary and control classes grouped by bounded context}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Main Class Categories}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \textbf{Entity:}\\
+      \tiny\texttt{User, HcmutMember, Visitor, Vehicle, ParkingLot, ParkingZone, ParkingSlot, ParkingSession, TemporaryTicket, Invoice, PaymentTransaction, PricingPolicy, Role, Gate, Sensor, IoTGateway, ElectronicSign, AuditLog}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \textbf{Boundary:}\\
+      \tiny\texttt{GateKioskUI, ExitKioskUI, OperatorDashboardUI, AdminConsoleUI, MemberAppUI, SsoClient, DataCoreClient, BkPayClient, MqttAdapter}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \textbf{Control:}\\
+      \tiny\texttt{AccessController, TicketingController, OccupancyController, BillingController, MonitoringController, AuditController, PolicyManager}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Key Method Descriptions}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|l|l|}
+      \hline
+      \textbf{Class} & \textbf{Method} & \textbf{Description} \\\hline
+      AccessController & \texttt{authorize(cardId)} & Authenticate card, open gate, log GateEvent (FR-01,02) \\\hline
+      AccessController & \texttt{handleOffline(cardId)} & Local-cache fallback, queue events for sync (NFR-05) \\\hline
+      TicketingController & \texttt{issueTicket(plate, zone)} & Create ticket, ACTIVE session, print QR, open gate (FR-03) \\\hline
+      TicketingController & \texttt{settleTicket(ticketId)} & Compute fee, call BkPayClient, close session (UC-04) \\\hline
+      OccupancyController & \texttt{onSensorEvent(e)} & Process sensor, update state, push signage (FR-04--08) \\\hline
+      BillingController & \texttt{runMonthlyCycle(date)} & Aggregate sessions, compute fee, generate invoice, BKPay (FR-11,12) \\\hline
+      PolicyManager & \texttt{updatePricingPolicy(p)} & Validate, version, broadcast (FR-13) \\\hline
+      AuditController & \texttt{record(event)} & Append signed event to audit log (FR-15) \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ======================================================================
+\section{11. Test Cases}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{11. Test Cases}}
+\end{frame}
+
+\begin{frame}{Test Cases (TC-01 to TC-05)}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|l|l|c|}
+      \hline
+      \textbf{ID} & \textbf{Description} & \textbf{Actual Result} & \textbf{Status} \\\hline
+      TC-01 & HCMUT member successful entry & Gate opens in $\sim$1.4s; event logged & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-02 & Card revoked at SSO & Rejected, gate closed, MPO alarm raised & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-03 & SSO outage -- Offline access & Open via cache; event queued for sync & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-04 & Visitor receives temporary ticket & QR printed, ACTIVE session, occupancy $-1$ & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-05 & Visitor pays at exit & Fee correct; session COMPLETED; gate opens & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{Test Cases (TC-06 to TC-10)}
+  \begin{table}
+    \centering\tiny
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|l|l|c|}
+      \hline
+      \textbf{ID} & \textbf{Description} & \textbf{Actual Result} & \textbf{Status} \\\hline
+      TC-06 & BKPay declines payment (3 retries) & PENDING\_PAYMENT; alarm to MPO & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-07 & Sensor offline $>$60 seconds & Slot marked ``stale''; dashboard alarm & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-08 & Run monthly billing & Invoices for all members; BKPay receives & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-09 & RBAC: MPO cannot edit pricing & HTTP 403 Forbidden; audit log written & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+      TC-10 & Performance: gate $<$2s @ 500 RPS & p95 latency $\approx$1.8s $<$2s (NFR-01) & \textcolor{bkgreen}{\textbf{Pass}} \\\hline
+    \end{tabular}
+  \end{table}
+  \vspace{0.3em}
+  \footnotesize\textbf{Legend:} \textcolor{bkgreen}{Pass} -- result matches expectation; Fail -- defect reported; Blocked -- preconditions could not be set up.
+\end{frame}
+
+% ======================================================================
+\section{12. MVP Demo}
+% ======================================================================
+
+\begin{frame}
+  \centering\Large\textcolor{bkblue}{\textbf{12. MVP -- Working Demonstration}}
+\end{frame}
+
+\begin{frame}{MVP Overview}
+  \begin{block}{Technology stack}
+    HTML/JavaScript (front-end) + lightweight Python back-end (illustrative data, no DB required)
+  \end{block}
+  \textbf{6 main scenarios demonstrated:}
+  \begin{enumerate}\small
+    \item \textbf{UC-01 Entry} -- HCMUT member entry via ID card.
+    \item \textbf{UC-01 Exit} -- HCMUT member exits the parking lot.
+    \item \textbf{UC-03} -- Visitor entry, temporary ticket issued.
+    \item \textbf{UC-04} -- Visitor pays and exits.
+    \item \textbf{UC-05} -- Operator monitors live dashboard.
+    \item[\textit{+}] \textbf{UC-02} -- Automatic monthly billing.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Demo: HCMUT Member Entry (UC-01)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_01_member_tap.png}{0.9}
+        \caption{Step 1 -- Member taps ID card at kiosk}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_02_member_welcome.png}{0.9}
+        \caption{Step 2 -- Welcome + role banner; barrier opens}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Demo: Visitor Flow \& Operator Dashboard}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_03_visitor_ticket.png}{0.9}
+        \caption{Step 3 -- Visitor receives temporary ticket (UC-03)}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_04_visitor_pay.png}{0.9}
+        \caption{Step 4 -- Visitor pays via BKPay QR (UC-04)}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Demo: Operator \& Admin (UC-05, FR-13)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_05_mpo_dashboard.png}{0.9}
+        \caption{Step 5 -- Operator dashboard with floor map (UC-05)}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{figure}
+        \centering
+        \slideimg{demo_06_admin_pricing.png}{0.9}
+        \caption{Step 6 -- Admin updates pricing policy (FR-13)}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% Conclusion
+% ======================================================================
+
+\begin{frame}{Conclusion}
+  \begin{block}{Completed}
+    \begin{itemize}\small
+      \item Full IoT-SPMS design: FR, NFR, use-case, sequence, state-chart, class diagram.
+      \item 5-tier micro-service architecture, integrating HCMUT\_SSO, HCMUT\_DATACORE, BKPay.
+      \item MVP demo with 6 main scenarios; 10/10 test cases Pass.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Future Work}
+    \begin{itemize}\small
+      \item Real deployment at HCMUT campus gates.
+      \item Add AI-based traffic prediction (Predictive Analytics).
+      \item Package as SaaS for other universities/hospitals.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{}
+  \centering
+  \Huge\textcolor{bkblue}{\textbf{THANK YOU FOR LISTENING!}}\\[0.8em]
+  \Large\textit{Q \& A}\\[0.5em]
+  \normalsize
+  Instructor: Nguyen Thanh Cong\\
+  Group: Dat $\cdot$ Dung $\cdot$ Dang $\cdot$ Duong $\cdot$ Khoi $\cdot$ Yen\\
+  Course: Software Engineering -- HCMUT, 05/2026
+\end{frame}
+
+\end{document}

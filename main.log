@@ -1,0 +1,2925 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.5)  13 MAY 2026 11:09
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(hcmut-report.cls
+Document Class: hcmut-report 
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vntex.sty
+Package: vntex 2009/07/12 v1.1 support for Vietnamese
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 11
+6.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vncaps.tex
+File: vncaps.tex 2006/06/07 v1.1 Captions in Vietnamese
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/anyfontsize\anyfontsi
+ze.sty
+Package: anyfontsize 2007/11/22 anyfontsize.sty by pts
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen149
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen150
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count283
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count284
+\leftroot@=\count285
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count286
+\DOTSCASE@=\count287
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen151
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count288
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count289
+\dotsspace@=\muskip17
+\c@parentequation=\count290
+\dspbrk@lvl=\count291
+\tag@help=\toks20
+\row@=\count292
+\column@=\count293
+\maxfields@=\count294
+\andhelp@=\toks21
+\eqnshift@=\dimen152
+\alignsep@=\dimen153
+\tagshift@=\dimen154
+\tagwidth@=\dimen155
+\totwidth@=\dimen156
+\lineht@=\dimen157
+\@envbody=\toks22
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks24
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count295
+\Gm@cntv=\count296
+\c@Gm@tempcnt=\count297
+\Gm@bindingoffset=\dimen158
+\Gm@wd@mp=\dimen159
+\Gm@odd@mp=\dimen160
+\Gm@even@mp=\dimen161
+\Gm@layoutwidth=\dimen162
+\Gm@layoutheight=\dimen163
+\Gm@layouthoffset=\dimen164
+\Gm@layoutvoffset=\dimen165
+\Gm@dimlist=\toks25
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics
+.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.d
+ef
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen168
+\lightrulewidth=\dimen169
+\cmidrulewidth=\dimen170
+\belowrulesep=\dimen171
+\belowbottomsep=\dimen172
+\aboverulesep=\dimen173
+\abovetopsep=\dimen174
+\cmidrulesep=\dimen175
+\cmidrulekern=\dimen176
+\defaultaddspace=\dimen177
+\@cmidla=\count298
+\@cmidlb=\count299
+\@aboverulesep=\dimen178
+\@belowrulesep=\dimen179
+\@thisruleclass=\count300
+\@lastruleclass=\count301
+\@thisrulewidth=\dimen180
+) (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen181
+\captionmargin=\dimen182
+\caption@leftmargin=\dimen183
+\caption@rightmargin=\dimen184
+\caption@width=\dimen185
+\caption@indent=\dimen186
+\caption@parindent=\dimen187
+\caption@hangindent=\dimen188
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count302
+\c@continuedfloat=\count303
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip54
+\f@nch@offset@elh=\skip55
+\f@nch@offset@erh=\skip56
+\f@nch@offset@olh=\skip57
+\f@nch@offset@orh=\skip58
+\f@nch@offset@elf=\skip59
+\f@nch@offset@erf=\skip60
+\f@nch@offset@olf=\skip61
+\f@nch@offset@orf=\skip62
+\f@nch@height=\skip63
+\f@nch@footalignment=\skip64
+\f@nch@widthL=\skip65
+\f@nch@widthC=\skip66
+\f@nch@widthR=\skip67
+\@temptokenb=\toks26
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.s
+ty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefi
+nekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape
+.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcm
+ds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr
+.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gett
+itlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.s
+ty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count304
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count305
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc
+.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen189
+\Hy@linkcounter=\count306
+\Hy@pagecounter=\count307
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count308
+ (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `final' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count309
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen190
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintca
+lc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count310
+\Field@Width=\dimen191
+\Fld@charsize=\dimen192
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count311
+\c@Item=\count312
+\c@Hfootnote=\count313
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count314
+\c@bookmark@seq@number=\count315
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunf
+ilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniqu
+ecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip68
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip69
+\bibsep=\skip70
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count316
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
+TeX and XeLaTeX
+\babel@savecnt=\count317
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
+ne 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
+ne 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input lin
+e 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input lin
+e 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) 
+on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) 
+on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
+on input line 2101.
+\U@D=\dimen193
+\l@unhyphenated=\language79
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count318
+Package babel Info: Configuration files are deprecated, as
+(babel)             they can break document portability.
+(babel)             Reported on input line 4196.
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\bab
+el-english.tex)
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 4320.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english
+.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+))
+Package hyperref Info: Option `colorlinks' set `true' on input line 98.
+) (codespace.sty
+Package: codespace 2026/04/29 v2 Listings + minted + mdframed helpers for HCMUT
+ report
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cf
+g
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.lt
+x)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tik
+z.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.st
+y
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.
+sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfut
+il-common.tex
+\pgfutil@everybye=\toks27
+\pgfutil@tempdima=\dimen194
+\pgfutil@tempdimb=\dimen195
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfut
+il-latex.def
+\pgfutil@abb=\box55
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrc
+s.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.te
+x)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcor
+e.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsy
+s.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+sys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfke
+ys.code.tex
+\pgfkeys@pathtoks=\toks28
+\pgfkeys@temptoks=\toks29
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfke
+yslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks30
+))
+\pgf@x=\dimen196
+\pgf@y=\dimen197
+\pgf@xa=\dimen198
+\pgf@ya=\dimen199
+\pgf@xb=\dimen256
+\pgf@yb=\dimen257
+\pgf@xc=\dimen258
+\pgf@yc=\dimen259
+\pgf@xd=\dimen260
+\pgf@yd=\dimen261
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count319
+\c@pgf@countb=\count320
+\c@pgf@countc=\count321
+\c@pgf@countd=\count322
+\t@pgf@toka=\toks31
+\t@pgf@tokb=\toks32
+\t@pgf@tokc=\toks33
+\pgf@sys@id@count=\count323
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+sys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+sys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+syssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count324
+\pgfsyssoftpath@bigbuffer@items=\count325
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf
+sysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+ore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.co
+de.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathuti
+l.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpar
+ser.code.tex
+\pgfmath@dimen=\dimen262
+\pgfmath@count=\count326
+\pgfmath@box=\box56
+\pgfmath@toks=\toks34
+\pgfmath@stack@operand=\toks35
+\pgfmath@stack@operation=\toks36
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.basic.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.trigonometric.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.random.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.comparison.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.base.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.round.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.misc.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfun
+ctions.integerarithmetics.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcal
+c.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathflo
+at.code.tex
+\c@pgfmathroundto@lastzeros=\count327
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.cod
+e.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen263
+\pgf@picmaxx=\dimen264
+\pgf@picminy=\dimen265
+\pgf@picmaxy=\dimen266
+\pgf@pathminx=\dimen267
+\pgf@pathmaxx=\dimen268
+\pgf@pathminy=\dimen269
+\pgf@pathmaxy=\dimen270
+\pgf@xx=\dimen271
+\pgf@xy=\dimen272
+\pgf@yx=\dimen273
+\pgf@yy=\dimen274
+\pgf@zx=\dimen275
+\pgf@zy=\dimen276
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen277
+\pgf@path@lasty=\dimen278
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen279
+\pgf@shorten@start@additional=\dimen280
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box57
+\pgf@hbox=\box58
+\pgf@layerbox@main=\box59
+\pgf@picture@serial@count=\count328
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen281
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen282
+\pgf@pt@y=\dimen283
+\pgf@pt@temp=\dimen284
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen285
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen286
+\pgf@sys@shading@range@num=\count329
+\pgf@shadingcount=\count330
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box60
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+oretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfc
+orerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodu
+leshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box61
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodu
+leplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgf
+comp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen287
+\pgf@nodesepend=\dimen288
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgf
+comp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.
+sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys
+.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfke
+ys.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.co
+de.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffo
+r.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen289
+\pgffor@skip=\dimen290
+\pgffor@stack=\toks37
+\pgffor@toks=\toks38
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfli
+braryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count331
+\pgfplotmarksize=\dimen291
+)
+\tikz@lastx=\dimen292
+\tikz@lasty=\dimen293
+\tikz@lastxsaved=\dimen294
+\tikz@lastysaved=\dimen295
+\tikz@lastmovetox=\dimen296
+\tikz@lastmovetoy=\dimen297
+\tikzleveldistance=\dimen298
+\tikzsiblingdistance=\dimen299
+\tikz@figbox=\box62
+\tikz@figbox@bg=\box63
+\tikz@tempbox=\box64
+\tikz@tempbox@bg=\box65
+\tikztreelevel=\count332
+\tikznumberofchildren=\count333
+\tikznumberofcurrentchild=\count334
+\tikz@fig@count=\count335
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodu
+lematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count336
+\pgfmatrixcurrentcolumn=\count337
+\pgf@matrix@numberofcolumns=\count338
+)
+\tikz@expandcount=\count339
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\mdframed.sty
+Package: mdframed 2013/07/01 1.9b: mdframed
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpa
+rse.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-p
+dftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count340
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2026-03-07 v2.37 Module abspage for zref (HO)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2026-03-07 v2.37 Module base for zref (HO)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.s
+ty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+Package zref Info: New property list: main on input line 767.
+Package zref Info: New property: default on input line 768.
+Package zref Info: New property: page on input line 769.
+)
+\c@abspage=\count341
+Package zref Info: New property: abspage on input line 67.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.s
+ty
+Package: needspace 2025/03/13 v1.3e reserve vertical space
+)
+\mdf@templength=\skip71
+\c@mdf@globalstyle@cnt=\count342
+\mdf@skipabove@length=\skip72
+\mdf@skipbelow@length=\skip73
+\mdf@leftmargin@length=\skip74
+\mdf@rightmargin@length=\skip75
+\mdf@innerleftmargin@length=\skip76
+\mdf@innerrightmargin@length=\skip77
+\mdf@innertopmargin@length=\skip78
+\mdf@innerbottommargin@length=\skip79
+\mdf@splittopskip@length=\skip80
+\mdf@splitbottomskip@length=\skip81
+\mdf@outermargin@length=\skip82
+\mdf@innermargin@length=\skip83
+\mdf@linewidth@length=\skip84
+\mdf@innerlinewidth@length=\skip85
+\mdf@middlelinewidth@length=\skip86
+\mdf@outerlinewidth@length=\skip87
+\mdf@roundcorner@length=\skip88
+\mdf@footenotedistance@length=\skip89
+\mdf@userdefinedwidth@length=\skip90
+\mdf@needspace@length=\skip91
+\mdf@frametitleaboveskip@length=\skip92
+\mdf@frametitlebelowskip@length=\skip93
+\mdf@frametitlerulewidth@length=\skip94
+\mdf@frametitleleftmargin@length=\skip95
+\mdf@frametitlerightmargin@length=\skip96
+\mdf@shadowsize@length=\skip97
+\mdf@extratopheight@length=\skip98
+\mdf@subtitleabovelinewidth@length=\skip99
+\mdf@subtitlebelowlinewidth@length=\skip100
+\mdf@subtitleaboveskip@length=\skip101
+\mdf@subtitlebelowskip@length=\skip102
+\mdf@subtitleinneraboveskip@length=\skip103
+\mdf@subtitleinnerbelowskip@length=\skip104
+\mdf@subsubtitleabovelinewidth@length=\skip105
+\mdf@subsubtitlebelowlinewidth@length=\skip106
+\mdf@subsubtitleaboveskip@length=\skip107
+\mdf@subsubtitlebelowskip@length=\skip108
+\mdf@subsubtitleinneraboveskip@length=\skip109
+\mdf@subsubtitleinnerbelowskip@length=\skip110
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\md-frame-1.m
+df
+File: md-frame-1.mdf 2013/07/01\ 1.9b: md-frame-1
+)
+\mdf@frametitlebox=\box66
+\mdf@footnotebox=\box67
+\mdf@splitbox@one=\box68
+\mdf@splitbox@two=\box69
+\mdf@splitbox@save=\box70
+\mdfsplitboxwidth=\skip111
+\mdfsplitboxtotalwidth=\skip112
+\mdfsplitboxheight=\skip113
+\mdfsplitboxdepth=\skip114
+\mdfsplitboxtotalheight=\skip115
+\mdfframetitleboxwidth=\skip116
+\mdfframetitleboxtotalwidth=\skip117
+\mdfframetitleboxheight=\skip118
+\mdfframetitleboxdepth=\skip119
+\mdfframetitleboxtotalheight=\skip120
+\mdffootnoteboxwidth=\skip121
+\mdffootnoteboxtotalwidth=\skip122
+\mdffootnoteboxheight=\skip123
+\mdffootnoteboxdepth=\skip124
+\mdffootnoteboxtotalheight=\skip125
+\mdftotallinewidth=\skip126
+\mdfboundingboxwidth=\skip127
+\mdfboundingboxtotalwidth=\skip128
+\mdfboundingboxheight=\skip129
+\mdfboundingboxdepth=\skip130
+\mdfboundingboxtotalheight=\skip131
+\mdf@freevspace@length=\skip132
+\mdf@horizontalwidthofbox@length=\skip133
+\mdf@verticalmarginwhole@length=\skip134
+\mdf@horizontalspaceofbox=\skip135
+\mdfsubtitleheight=\skip136
+\mdfsubsubtitleheight=\skip137
+\c@mdfcountframes=\count343
+
+****** mdframed patching \endmdf@trivlist
+
+****** -- success******
+
+\mdf@envdepth=\count344
+\c@mdf@env@i=\count345
+\c@mdf@env@ii=\count346
+\c@mdf@zref@counter=\count347
+Package zref Info: New property: mdf@pagevalue on input line 895.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count348
+\lst@gtempboxa=\box71
+\lst@token=\toks39
+\lst@length=\count349
+\lst@currlwidth=\dimen300
+\lst@column=\count350
+\lst@pos=\count351
+\lst@lostspace=\dimen301
+\lst@width=\dimen302
+\lst@newlines=\count352
+\lst@lineno=\count353
+\lst@maxwidth=\dimen303
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count354
+\lst@skipnumbers=\count355
+\lst@framebox=\box72
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lstaddons\lstautogobb
+le.sty
+Package: lstautogobble 2012/05/03 v0.1 Implements 'autogobble' option for 'list
+ings'
+\lstag@spacecount=\count356
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/minted\minted.sty
+Package: minted 2026/03/03 v3.8.0 Yet another Pygments shim for LaTeX
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/catchfile\catchfile
+.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/fvextra\fvextra.sty
+Package: fvextra 2026/02/25 v1.14.0 fvextra - extensions and patches for fancyv
+rb
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/fancyvrb\fancyvrb.sty
+Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
+\FV@CodeLineNo=\count357
+\FV@InFile=\read4
+\FV@TabBox=\box73
+\c@FancyVerbLine=\count358
+\FV@StepNumber=\count359
+\FV@OutFile=\write4
+) (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lineno\lineno.sty
+Package: lineno 2026/03/08 line numbers on paragraphs v5.9
+\linenopenalty=\count360
+\output=\toks40
+\linenoprevgraf=\count361
+\linenumbersep=\dimen304
+\linenumberwidth=\dimen305
+\c@linenumber=\count362
+\c@pagewiselinenumber=\count363
+\c@LN@truepage=\count364
+\c@internallinenumber=\count365
+\c@internallinenumbers=\count366
+\quotelinenumbersep=\dimen306
+\bframerule=\dimen307
+\bframesep=\dimen308
+\bframebox=\box74
+\@LN@amsmath@ams@eqpen=\count367
+)
+\c@FancyVerbWriteLine=\count368
+\c@FancyVerbBufferLine=\count369
+\c@FV@TrueTabGroupLevel=\count370
+\c@FV@TrueTabCounter=\count371
+\FV@TabBox@Group=\box75
+\FV@bgcolorstructbox=\box76
+\FV@TmpLength=\skip138
+\c@FV@HighlightLinesStart=\count372
+\c@FV@HighlightLinesStop=\count373
+\FV@LoopCount=\count374
+\FV@NCharsBox=\box77
+\FV@BreakIndent=\dimen309
+\FV@BreakIndentNChars=\count375
+\FV@BreakSymbolSepLeft=\dimen310
+\FV@BreakSymbolSepLeftNChars=\count376
+\FV@BreakSymbolSepRight=\dimen311
+\FV@BreakSymbolSepRightNChars=\count377
+\FV@BreakSymbolIndentLeft=\dimen312
+\FV@BreakSymbolIndentLeftNChars=\count378
+\FV@BreakSymbolIndentRight=\dimen313
+\FV@BreakSymbolIndentRightNChars=\count379
+\c@FancyVerbLineBreakLast=\count380
+\FV@LineBox=\box78
+\FV@LineIndentBox=\box79
+\c@FV@BreakBufferDepth=\count381
+\FV@LineWidth=\dimen314
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/latex2pydata\latex2py
+data.sty
+Package: latex2pydata 2026/02/25 v0.7.0 latex2pydata - write data to file in Py
+thon literal format
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgfopts\pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks41
+\pgfopts@list@add@b@toks=\toks42
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+
+Package minted Warning: Package option "final" no longer has any effect with mi
+nted v3+ on input line 317.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count382
+\float@exts=\toks43
+\float@box=\box80
+\@float@everytoks=\toks44
+\@floatcapt=\box81
+)
+\c@minted@FancyVerbLineTemp=\count383
+\@float@every@listing=\toks45
+\c@listing=\count384
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks46
+\verbatim@line=\toks47
+\verbatim@in@stream=\read5
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.s
+ty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+ (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count385
+\calc@Bcount=\count386
+\calc@Adimen=\dimen315
+\calc@Bdimen=\dimen316
+\calc@Askip=\skip139
+\calc@Bskip=\skip140
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count387
+\calc@Cskip=\skip141
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count388
+\l_MT_multwidth_dim=\dimen317
+\origjot=\skip142
+\l_MT_shortvdotswithinadjustabove_dim=\dimen318
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen319
+\l_MT_above_intertext_sep=\dimen320
+\l_MT_below_intertext_sep=\dimen321
+\l_MT_above_shortintertext_sep=\dimen322
+\l_MT_below_shortintertext_sep=\dimen323
+\xmathstrut@box=\box82
+\xmathstrut@dim=\dimen324
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.st
+y
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count389
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count390
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/gensymb\gensymb.sty
+Package: gensymb 2022/10/17 v1.0.2 (KJH)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen325
+\ar@mcellbox=\box83
+\extrarowheight=\dimen326
+\NC@list=\toks48
+\extratabsurround=\skip143
+\backup@length=\skip144
+\ar@cellbox=\box84
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip145
+\LTright=\skip146
+\LTpre=\skip147
+\LTpost=\skip148
+\LTchunksize=\count391
+\LTcapwidth=\dimen327
+\LT@head=\box85
+\LT@firsthead=\box86
+\LT@foot=\box87
+\LT@lastfoot=\box88
+\LT@gbox=\box89
+\LT@cols=\count392
+\LT@rows=\count393
+\c@LT@tables=\count394
+\c@LT@chunks=\count395
+\LT@p@ftn=\toks49
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count396
+\mult@box=\box90
+\multicol@leftmargin=\dimen328
+\c@unbalance=\count397
+\c@collectmore=\count398
+\doublecol@number=\count399
+\multicoltolerance=\count400
+\multicolpretolerance=\count401
+\full@width=\dimen329
+\page@free=\dimen330
+\premulticols=\dimen331
+\postmulticols=\dimen332
+\multicolsep=\skip149
+\multicolbaselineskip=\skip150
+\partial@page=\box91
+\last@line=\box92
+\mc@boxedresult=\box93
+\maxbalancingoverflow=\dimen333
+\mult@rightbox=\box94
+\mult@grightbox=\box95
+\mult@firstbox=\box96
+\mult@gfirstbox=\box97
+\@tempa=\box98
+\@tempa=\box99
+\@tempa=\box100
+\@tempa=\box101
+\@tempa=\box102
+\@tempa=\box103
+\@tempa=\box104
+\@tempa=\box105
+\@tempa=\box106
+\@tempa=\box107
+\@tempa=\box108
+\@tempa=\box109
+\@tempa=\box110
+\@tempa=\box111
+\@tempa=\box112
+\@tempa=\box113
+\@tempa=\box114
+\@tempa=\box115
+\@tempa=\box116
+\@tempa=\box117
+\@tempa=\box118
+\@tempa=\box119
+\@tempa=\box120
+\@tempa=\box121
+\@tempa=\box122
+\@tempa=\box123
+\@tempa=\box124
+\@tempa=\box125
+\@tempa=\box126
+\@tempa=\box127
+\@tempa=\box128
+\@tempa=\box129
+\@tempa=\box130
+\@tempa=\box131
+\@tempa=\box132
+\@tempa=\box133
+\c@minrows=\count402
+\c@columnbadness=\count403
+\c@finalcolumnbadness=\count404
+\last@try=\dimen334
+\multicolovershoot=\dimen335
+\multicolundershoot=\dimen336
+\mult@nat@firstbox=\box134
+\colbreak@box=\box135
+\mc@col@check@num=\count405
+\g__mc_curr_col_int=\count406
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip151
+\multirow@cntb=\count407
+\multirow@dima=\skip152
+\bigstrutjot=\dimen337
+) (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
+Package: siunitx 2026-04-15 v3.5.4 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count408
+\l__siunitx_number_exponent_fixed_int=\count409
+\l__siunitx_number_min_decimal_int=\count410
+\l__siunitx_number_min_integer_int=\count411
+\l__siunitx_number_round_precision_int=\count412
+\l__siunitx_number_lower_threshold_int=\count413
+\l__siunitx_number_upper_threshold_int=\count414
+\l__siunitx_number_group_first_int=\count415
+\l__siunitx_number_group_size_int=\count416
+\l__siunitx_number_group_min_int=\count417
+\l__siunitx_number_group_minimum_int=\count418
+\l__siunitx_compound_count_int=\count419
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/translations\translat
+ions.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+)
+\l__siunitx_table_tmp_box=\box136
+\l__siunitx_table_tmp_dim=\dimen338
+\l__siunitx_table_column_width_dim=\dimen339
+\l__siunitx_table_integer_box=\box137
+\l__siunitx_table_decimal_box=\box138
+\l__siunitx_table_uncert_box=\box139
+\l__siunitx_table_before_box=\box140
+\l__siunitx_table_after_box=\box141
+\l__siunitx_table_before_dim=\dimen340
+\l__siunitx_table_carry_dim=\dimen341
+\l__siunitx_unit_tmp_int=\count420
+\l__siunitx_unit_position_int=\count421
+\l__siunitx_unit_total_int=\count422
+\l__siunitx_sexagesimal_tmp_dim=\dimen342
+\l__siunitx_sexagesimal_marker_box=\box142
+\l__siunitx_sexagesimal_unit_box=\box143
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen343
+\TX@old@table=\dimen344
+\TX@old@col=\dimen345
+\TX@target=\dimen346
+\TX@delta=\dimen347
+\TX@cols=\count423
+\TX@ftn=\toks50
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip153
+\enit@outerparindent=\dimen348
+\enit@toks=\toks51
+\enit@inbox=\box144
+\enit@count@id=\count424
+\enitdp@description=\count425
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjustbox.s
+ty
+Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.te
+x
+\XKV@toks=\toks52
+\XKV@tempa@toks=\toks53
+)
+\XKV@depth=\count426
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\trimclip.st
+y
+Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/collectbox\collectbox
+.sty
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box145
+)
+\tc@llx=\dimen349
+\tc@lly=\dimen350
+\tc@urx=\dimen351
+\tc@ury=\dimen352
+Package trimclip Info: Using driver 'tc-pdftex.def'.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\tc-pdftex.d
+ef
+File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
+))
+\adjbox@Width=\dimen353
+\adjbox@Height=\dimen354
+\adjbox@Depth=\dimen355
+\adjbox@Totalheight=\dimen356
+\adjbox@pwidth=\dimen357
+\adjbox@pheight=\dimen358
+\adjbox@pdepth=\dimen359
+\adjbox@ptotalheight=\dimen360
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.s
+ty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count427
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/varwidth\varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box146
+\sift@deathcycles=\count428
+\@vwid@loff=\dimen361
+\@vwid@roff=\dimen362
+)
+==> First Aid for varwidth.sty applied!
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.sty
+Package: lastpage 2025/08/14 v2.1h lastpage: 2.09 or 2e? (HMM)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.s
+ty
+Package: lastpage2e 2025/08/14 v2.1h Decide which 2e lastpage version to use (H
+MM)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpagemode
+rn.sty
+Package: lastpagemodern 2025-08-14 v2.1h Refers to last page's name (HMM; JPG)
+\c@lastpagecount=\count429
+) 
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/cleveref\cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `listings' support loaded on input line 3131.
+Package cleveref Info: include cross-reference names in hyperlinks on input lin
+e 7836.
+Package cleveref Info: include cross-reference names in hyperlinks on input lin
+e 7852.
+)
+==> First Aid for cleveref.sty applied!
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/mwe\mwe.sty
+Package: mwe 2018/03/30 v0.5 Package to support minimal working examples (MWE)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.sty
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/l3keys2e\l
+3keys2e.sty
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
+\g__lipsum_par_int=\count430
+\l__lipsum_a_int=\count431
+\l__lipsum_b_int=\count432
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.ltd.tex
+))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/blindtext\blindtext.s
+ty
+Package: blindtext 2012/01/06 V2.0 blindtext-Package
+ (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+\c@blindtext=\count433
+\c@Blindtext=\count434
+\c@blind@countparstart=\count435
+\blind@countxx=\count436
+\blindtext@numBlindtext=\count437
+\blind@countyy=\count438
+\c@blindlist=\count439
+\c@blindlistlevel=\count440
+\c@blindlist@level=\count441
+\blind@listitem=\count442
+\c@blind@listcount=\count443
+\c@blind@levelcount=\count444
+\blind@mathformula=\count445
+\blind@Mathformula=\count446
+\c@blind@randomcount=\count447
+\c@blind@randommax=\count448
+\c@blind@pangramcount=\count449
+\c@blind@pangrammax=\count450
+)) (C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/changepage\changepage
+.sty
+Package: changepage 2009/10/20 v1.0c check page and change page layout
+\c@cp@cntr=\count451
+\cp@tempcnt=\count452
+LaTeX Info: Redefining \checkoddpage on input line 59.
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.r
+evision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.c
+ode.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsco
+re.code.tex
+\t@pgfplots@toka=\toks54
+\t@pgfplots@tokb=\toks55
+\t@pgfplots@tokc=\toks56
+\pgfplots@tmpa=\dimen363
+\c@pgfplots@coordindex=\count453
+\c@pgfplots@scanlineindex=\count454
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplo
+tssysgeneric.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfpl
+otslibrary.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcomp
+atib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfli
+braryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks57
+\t@pgf@tokb=\toks58
+\t@pgf@tokc=\toks59
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcomp
+atib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otsutil.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruct
+ure\pgfplotsliststructure.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruct
+ure\pgfplotsliststructureext.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruct
+ure\pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count455
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruct
+ure\pgfplotsmatrix.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\p
+gfplotstableshared.code.tex
+\c@pgfplotstable@counta=\count456
+\t@pgfplotstable@a=\toks60
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruct
+ure\pgfplotsdeque.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otsbinary.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otsbinary.data.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otsutil.verb.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfli
+brarypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count457
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflib
+rarypgfplots.surfshading.pgfsys-pdftex.def)))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otscolormap.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfpl
+otscolor.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsst
+ackedplots.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotspl
+othandlers.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsme
+shplothandler.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsme
+shplotimage.code.tex)))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.s
+caling.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsco
+ordprocessing.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.e
+rrorbars.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.m
+arkers.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsti
+cks.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.p
+aths.code.tex)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodu
+ledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen364
+\pgfdecoratedremainingdistance=\dimen365
+\pgfdecoratedinputsegmentcompleteddistance=\dimen366
+\pgfdecoratedinputsegmentremainingdistance=\dimen367
+\pgf@decorate@distancetomove=\dimen368
+\pgf@decorate@repeatstate=\count458
+\pgfdecorationsegmentamplitude=\dimen369
+\pgfdecorationsegmentlength=\dimen370
+)
+\tikz@lib@dec@box=\box147
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decor
+ations\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decor
+ations\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzl
+ibrarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count459
+\pgfplots@xmin@reg=\dimen371
+\pgfplots@xmax@reg=\dimen372
+\pgfplots@ymin@reg=\dimen373
+\pgfplots@ymax@reg=\dimen374
+\pgfplots@zmin@reg=\dimen375
+\pgfplots@zmax@reg=\dimen376
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/t
+ikz/libraries\tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfli
+braryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+LaTeX Font Info:    Trying to load font information for T5+lmr on input line 11
+4.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\t5lmr.fd
+File: t5lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+(main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 114.
+LaTeX Font Info:    ... okay on input line 114.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includehead includefoot 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(56.9055pt, 731.23584pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=641.23584pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-15.36449pt
+* \headheight=35.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.
+mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count460
+\scratchdimen=\dimen377
+\scratchbox=\box148
+\nofMPsegments=\count461
+\nofMParguments=\count462
+\everyMPshowfont=\toks61
+\MPscratchCnt=\count463
+\MPscratchDim=\dimen378
+\MPnumerator=\count464
+\makeMPintoPDFobject=\count465
+\everyMPtoPDFconversion=\toks62
+)
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf
+-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys
+.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: changepage package is loaded.
+\caption@adjustwidth@hsize=\dimen379
+\caption@adjustwidth@linewidth=\dimen380
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: End \AtBeginDocument code.
+Package hyperref Info: Link coloring ON on input line 114.
+ (main.out) (main.out)
+\@outlinefile=\write5
+\openout5 = `main.out'.
+
+\c@lstlisting=\count466
+\symgns@font=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `gns@font' in version `bold'
+(Font)                  TS1/lmr/m/n --> TS1/lmr/b/n on input line 114.
+Package gensymb Info: Math companion symbols declared on input line 114.
+LaTeX Info: Redefining \degree on input line 114.
+LaTeX Info: Redefining \celsius on input line 114.
+Package gensymb Info: Using text companion symbols for \degree, \celsius and \p
+erthousand on input line 114.
+LaTeX Info: Redefining \ohm on input line 114.
+Package gensymb Info: Using \textohm for \ohm on input line 114.
+Package gensymb Info: Using \textmu for \micro on input line 114.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tr
+anslations-basic-dictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 114.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+<graphics/hcmut.png, id=526, 291.0072pt x 293.898pt>
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 115.
+(pdftex.def)             Requested size: 116.4008pt x 117.5571pt.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
+15.
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
+15.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+115.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+115.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 115.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 115.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 115.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 115
+.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 115
+.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+15.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <24.88> on input line 115.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <20.74> on input line 115.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <17.28> on input line 115.
+
+Overfull \hbox (12.00002pt too wide) in paragraph at lines 115--115
+ [][] 
+ []
+
+[1
+
+{C:/Users/Windows/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Wi
+ndows/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-t5.enc} <./graphics/h
+cmut.png>] (main.toc
+LaTeX Font Info:    Trying to load font information for T5+lmtt on input line 4
+0.
+
+(C:\Users\Windows\AppData\Local\Programs\MiKTeX\tex/latex/lm\t5lmtt.fd
+File: t5lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Font shape `T5/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T5/lmtt/b/n' tried instead on input line 40.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 40.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+[2
+
+
+]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 78.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [3]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 113.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [4])
+\tf@toc=\write6
+\openout6 = `main.toc'.
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 125.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [5]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 147.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [6
+
+]
+Overfull \hbox (35.275pt too wide) in paragraph at lines 161--162
+\T5/lmr/m/n/12 sonal and role-related in-for-ma-tion is syn-chro-nised from the
+ cen-tral data source (\T5/lmtt/m/n/12 HCMUT_DATACORE\T5/lmr/m/n/12 )
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 162.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[7
+
+]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 172.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [8]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 187.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [9{C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.en
+c}]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 217.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [10]
+Overfull \hbox (18.78429pt too wide) in paragraph at lines 242--243
+\T5/lmr/m/n/12 able sys-tem in-te-gra-tion with the uni-ver-sity's ex-ist-ing p
+lat-forms (\T5/lmtt/m/n/12 HCMUT_SSO\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 HCMUT_DATA
+CORE\T5/lmr/m/n/12 ,
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 248.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[11]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 277.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [12]
+Overfull \hbox (48.33617pt too wide) in paragraph at lines 301--302
+[]\T5/lmr/bx/n/12 Seamless sys-tem in-te-gra-tion: \T5/lmr/m/n/12 Stan-dard-ise
+d in-te-gra-tion with \T5/lmtt/m/n/12 HCMUT_SSO \T5/lmr/m/n/12 and \T5/lmtt/m/n
+/12 HCMUT_DATACORE
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 302.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[13]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 321.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [14]
+Overfull \hbox (0.13048pt too wide) in paragraph at lines 331--332
+[]\T5/lmr/bx/n/12 Parking Avail-abil-ity Dis-play: \T5/lmr/m/n/12 Real-time vi-
+su-al-i-sa-tion of park-ing avail-abil-ity through
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 351.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[15]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 369.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [16]
+Overfull \hbox (2.50961pt too wide) in paragraph at lines 369--370
+[]\T5/lmr/bx/n/12 FR-08: Elec-tronic Sig-nage Con-trol. \T5/lmr/m/n/12 The sys-
+tem must trans-mit con-trol data streams
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 392.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[17]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 423.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [18{C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathi
+t.enc}]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 455.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [19]
+Overfull \hbox (2.39822pt too wide) in paragraph at lines 463--464
+[]\T5/lmr/m/it/12 Metric: \T5/lmr/m/n/12 Fi-nan-cial and ac-cess logs must be r
+e-tained se-curely for at least \T5/lmr/bx/n/12 12 months\T5/lmr/m/n/12 ,
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 483.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[20]
+<graphics/Access Parking/Access Parking Use-case.png, id=752, 564.60938pt x 388
+.45125pt>
+File: graphics/Access Parking/Access Parking Use-case.png Graphic file (type pn
+g)
+<use graphics/Access Parking/Access Parking Use-case.png>
+Package pdftex.def Info: graphics/Access Parking/Access Parking Use-case.png  u
+sed on input line 504.
+(pdftex.def)             Requested size: 386.96027pt x 266.22975pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 511.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [21]
+Underfull \hbox (badness 4940) in paragraph at lines 518--518
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 523--523
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 561.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[22 <./graphics/Access Parking/Access Parking Use-case.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 564.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [23]
+Underfull \hbox (badness 4940) in paragraph at lines 571--571
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 576--576
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 614.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[24]
+Underfull \hbox (badness 4940) in paragraph at lines 624--624
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 629--629
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 667.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[25]
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 667.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[26{C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc
+}{C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.e
+nc}]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 690.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [27]
+<graphics/Handle Parking Session/use case diagram.png, id=808, 6233.2875pt x 35
+66.32375pt>
+File: graphics/Handle Parking Session/use case diagram.png Graphic file (type p
+ng)
+<use graphics/Handle Parking Session/use case diagram.png>
+Package pdftex.def Info: graphics/Handle Parking Session/use case diagram.png  
+used on input line 693.
+(pdftex.def)             Requested size: 386.96027pt x 221.37099pt.
+
+Underfull \hbox (badness 4940) in paragraph at lines 707--707
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 712--712
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 743.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[28 <./graphics/Handle Parking Session/use case diagram.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 751.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [29]
+Overfull \hbox (7.50743pt too wide) in paragraph at lines 760--761
+\T5/lmr/m/n/12 gra-tion with ex-ter-nal sys-tems (\T5/lmtt/m/n/12 HCMUT_SSO\T5/
+lmr/m/n/12 , \T5/lmtt/m/n/12 HCMUT_DATACORE\T5/lmr/m/n/12 , BKPay, IoT De-vices
+/Sensors).
+ []
+
+<graphics/monitor parking operation/use-case_diagram_mpo.png, id=826, 752.8125p
+t x 472.76625pt>
+File: graphics/monitor parking operation/use-case_diagram_mpo.png Graphic file 
+(type png)
+<use graphics/monitor parking operation/use-case_diagram_mpo.png>
+Package pdftex.def Info: graphics/monitor parking operation/use-case_diagram_mp
+o.png  used on input line 764.
+(pdftex.def)             Requested size: 386.96027pt x 243.01926pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 771.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[30]
+Underfull \hbox (badness 4940) in paragraph at lines 778--778
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 783--783
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 820.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[31 <./graphics/monitor parking operation/use-case_diagram_mpo.png>]
+Overfull \hbox (14.0006pt too wide) in paragraph at lines 832--833
+[]\T5/lmr/m/n/12 As an ad-min-is-tra-tor, I want to con-fig-ure the in-te-gra-t
+ion with \T5/lmtt/m/n/12 HCMUT_SSO\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 HCMUT_DATACO
+RE
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 834.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[32]
+<graphics/administer system_/use_case_admin.png, id=849, 1148.03906pt x 733.992
+19pt>
+File: graphics/administer system_/use_case_admin.png Graphic file (type png)
+<use graphics/administer system_/use_case_admin.png>
+Package pdftex.def Info: graphics/administer system_/use_case_admin.png  used o
+n input line 841.
+(pdftex.def)             Requested size: 386.96027pt x 247.39247pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 848.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [33 <./graphics/administer system_/use_case_admin.png>]
+Underfull \hbox (badness 4940) in paragraph at lines 855--855
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 860--860
+[]|\T5/lmr/bx/n/12 Use Case ID &
+ []
+
+
+Underfull \hbox (badness 4531) in paragraph at lines 872--873
+[]|\T5/lmr/m/n/12 System Ad-min-is-tra-tor (Pri-mary), HC-MUT_SSO (Sec-
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 905.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[34]
+<graphics/Access Parking/activity diagram for hcmut_members.png, id=867, 1975.3
+8pt x 1334.9875pt>
+File: graphics/Access Parking/activity diagram for hcmut_members.png Graphic fi
+le (type png)
+<use graphics/Access Parking/activity diagram for hcmut_members.png>
+Package pdftex.def Info: graphics/Access Parking/activity diagram for hcmut_mem
+bers.png  used on input line 909.
+(pdftex.def)             Requested size: 386.96027pt x 261.49281pt.
+<graphics/Access Parking/acitivity diagram for visitors.vpd.png, id=868, 1872.9
+975pt x 1180.41pt>
+File: graphics/Access Parking/acitivity diagram for visitors.vpd.png Graphic fi
+le (type png)
+<use graphics/Access Parking/acitivity diagram for visitors.vpd.png>
+Package pdftex.def Info: graphics/Access Parking/acitivity diagram for visitors
+.vpd.png  used on input line 917.
+(pdftex.def)             Requested size: 386.96027pt x 243.85883pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 922.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [35 <./graphics/Access Parking/activity diagram for hcmut_members.png>]
+<graphics/Handle Parking Session/Activity diagram.png, id=875, 7567.27126pt x 8
+106.285pt>
+File: graphics/Handle Parking Session/Activity diagram.png Graphic file (type p
+ng)
+<use graphics/Handle Parking Session/Activity diagram.png>
+Package pdftex.def Info: graphics/Handle Parking Session/Activity diagram.png  
+used on input line 926.
+(pdftex.def)             Requested size: 386.96027pt x 414.4912pt.
+<graphics/monitor parking operation/activity_diagram_mpo.png, id=876, 693.59125
+pt x 693.59125pt>
+File: graphics/monitor parking operation/activity_diagram_mpo.png Graphic file 
+(type png)
+<use graphics/monitor parking operation/activity_diagram_mpo.png>
+Package pdftex.def Info: graphics/monitor parking operation/activity_diagram_mp
+o.png  used on input line 935.
+(pdftex.def)             Requested size: 386.96027pt x 386.96912pt.
+<graphics/administer system_/activity_diagram.png, id=877, 819.06pt x 816.04875
+pt>
+File: graphics/administer system_/activity_diagram.png Graphic file (type png)
+<use graphics/administer system_/activity_diagram.png>
+Package pdftex.def Info: graphics/administer system_/activity_diagram.png  used
+ on input line 944.
+(pdftex.def)             Requested size: 432.48051pt x 430.89749pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 947.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+[36 <./graphics/Access Parking/acitivity diagram for visitors.vpd.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 955.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+[37 <./graphics/Handle Parking Session/Activity diagram.png>]
+<graphics/Access Parking/sequence_diagram_hcmutmember_entry.png, id=891, 951.55
+5pt x 909.3975pt>
+File: graphics/Access Parking/sequence_diagram_hcmutmember_entry.png Graphic fi
+le (type png)
+<use graphics/Access Parking/sequence_diagram_hcmutmember_entry.png>
+Package pdftex.def Info: graphics/Access Parking/sequence_diagram_hcmutmember_e
+ntry.png  used on input line 960.
+(pdftex.def)             Requested size: 386.96027pt x 369.81648pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 965.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [38 <./graphics/monitor parking operation/activity_diagram_mpo.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 965.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [39 <./graphics/administer system_/activity_diagram.png>]
+<graphics/Access Parking/sequence_diagram__hcmut_mem_exit.png, id=904, 1103.121
+25pt x 699.61375pt>
+File: graphics/Access Parking/sequence_diagram__hcmut_mem_exit.png Graphic file
+ (type png)
+<use graphics/Access Parking/sequence_diagram__hcmut_mem_exit.png>
+Package pdftex.def Info: graphics/Access Parking/sequence_diagram__hcmut_mem_ex
+it.png  used on input line 968.
+(pdftex.def)             Requested size: 386.96027pt x 245.41292pt.
+<graphics/Access Parking/sequence_diagram_entry_visitors.png, id=905, 944.52875
+pt x 924.45375pt>
+File: graphics/Access Parking/sequence_diagram_entry_visitors.png Graphic file 
+(type png)
+<use graphics/Access Parking/sequence_diagram_entry_visitors.png>
+Package pdftex.def Info: graphics/Access Parking/sequence_diagram_entry_visitor
+s.png  used on input line 976.
+(pdftex.def)             Requested size: 386.96027pt x 378.74637pt.
+<graphics/Access Parking/sequence diagram for visitor exit.png, id=906, 782.925
+pt x 585.18625pt>
+File: graphics/Access Parking/sequence diagram for visitor exit.png Graphic fil
+e (type png)
+<use graphics/Access Parking/sequence diagram for visitor exit.png>
+Package pdftex.def Info: graphics/Access Parking/sequence diagram for visitor e
+xit.png  used on input line 984.
+(pdftex.def)             Requested size: 386.96027pt x 289.22609pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 990.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [40 <./graphics/Access Parking/sequence_diagram_hcmutmember_entry.png>]
+<graphics/Handle Parking Session/Sequence diagram.png, id=913, 6210.20125pt x 7
+382.58125pt>
+File: graphics/Handle Parking Session/Sequence diagram.png Graphic file (type p
+ng)
+<use graphics/Handle Parking Session/Sequence diagram.png>
+Package pdftex.def Info: graphics/Handle Parking Session/Sequence diagram.png  
+used on input line 993.
+(pdftex.def)             Requested size: 386.96027pt x 459.94577pt.
+<graphics/monitor parking operation/sequence_diagram_mpo.png, id=914, 836.12375
+pt x 845.1575pt>
+File: graphics/monitor parking operation/sequence_diagram_mpo.png Graphic file 
+(type png)
+<use graphics/monitor parking operation/sequence_diagram_mpo.png>
+Package pdftex.def Info: graphics/monitor parking operation/sequence_diagram_mp
+o.png  used on input line 1002.
+(pdftex.def)             Requested size: 386.96027pt x 391.15004pt.
+
+Overfull \hbox (13.68196pt too wide) in paragraph at lines 1006--1007
+\T5/lmr/m/n/12 The Op-er-a-tor con-sole sub-scribes to the live event stream em
+it-ted by \T5/lmtt/m/n/12 MonitoringController\T5/lmr/m/n/12 ;
+ []
+
+<graphics/administer system_/sequence_diagram.png, id=915, 1143.52219pt x 585.6
+8813pt>
+File: graphics/administer system_/sequence_diagram.png Graphic file (type png)
+<use graphics/administer system_/sequence_diagram.png>
+Package pdftex.def Info: graphics/administer system_/sequence_diagram.png  used
+ on input line 1011.
+(pdftex.def)             Requested size: 386.96027pt x 198.19295pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1016.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[41 <./graphics/Access Parking/sequence_diagram__hcmut_mem_exit.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1022.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [42 <./graphics/Access Parking/sequence_diagram_entry_visitors.png>]
+<graphics/Access Parking/state-chart diagram for accessing parking via ID card.
+png, id=928, 1141.26375pt x 371.3875pt>
+File: graphics/Access Parking/state-chart diagram for accessing parking via ID 
+card.png Graphic file (type png)
+<use graphics/Access Parking/state-chart diagram for accessing parking via ID c
+ard.png>
+Package pdftex.def Info: graphics/Access Parking/state-chart diagram for access
+ing parking via ID card.png  used on input line 1026.
+(pdftex.def)             Requested size: 364.19667pt x 118.51207pt.
+<graphics/Access Parking/state-chart diagram for temporary ticket.png, id=929, 
+1139.25626pt x 367.3725pt>
+File: graphics/Access Parking/state-chart diagram for temporary ticket.png Grap
+hic file (type png)
+<use graphics/Access Parking/state-chart diagram for temporary ticket.png>
+Package pdftex.def Info: graphics/Access Parking/state-chart diagram for tempor
+ary ticket.png  used on input line 1034.
+(pdftex.def)             Requested size: 364.19667pt x 117.43826pt.
+<graphics/Handle Parking Session/State-chart diagram.png, id=930, 3695.8075pt x
+ 2002.48125pt>
+File: graphics/Handle Parking Session/State-chart diagram.png Graphic file (typ
+e png)
+<use graphics/Handle Parking Session/State-chart diagram.png>
+Package pdftex.def Info: graphics/Handle Parking Session/State-chart diagram.pn
+g  used on input line 1043.
+(pdftex.def)             Requested size: 364.19667pt x 197.32654pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1046.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [43 <./graphics/Access Parking/sequence diagram for visitor exit.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1046.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [44 <./graphics/Handle Parking Session/Sequence diagram.png>]
+<graphics/monitor parking operation/state_diagram_mpo.png, id=945, 1044.90375pt
+ x 320.19624pt>
+File: graphics/monitor parking operation/state_diagram_mpo.png Graphic file (ty
+pe png)
+<use graphics/monitor parking operation/state_diagram_mpo.png>
+Package pdftex.def Info: graphics/monitor parking operation/state_diagram_mpo.p
+ng  used on input line 1052.
+(pdftex.def)             Requested size: 364.19667pt x 111.60132pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1057.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [45 <./graphics/monitor parking operation/sequence_diagram_mpo.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1057.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [46 <./graphics/administer system_/sequence_diagram.png> <./graphics/Access Pa
+rking/state-chart diagram for accessing parking via ID card.png> <./graphics/Ac
+cess Parking/state-chart diagram for temporary ticket.png>]
+<graphics/administer system_/state_diagram.png, id=962, 1184.17406pt x 703.8796
+8pt>
+File: graphics/administer system_/state_diagram.png Graphic file (type png)
+<use graphics/administer system_/state_diagram.png>
+Package pdftex.def Info: graphics/administer system_/state_diagram.png  used on
+ input line 1061.
+(pdftex.def)             Requested size: 386.96027pt x 230.00406pt.
+
+Overfull \hbox (18.04576pt too wide) in paragraph at lines 1065--1066
+\T5/lmr/m/n/12 The ad-min ses-sion life-cy-cle cov-ers \T5/lmtt/m/n/12 Unauthen
+ticated\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 Configuring\T5/lmr/m/n/12 , \T5/lmtt/m/
+n/12 Validating\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 Publishing
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1072.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[47 <./graphics/Handle Parking Session/State-chart diagram.png> <./graphics/mon
+itor parking operation/state_diagram_mpo.png>]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1081.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [48 <./graphics/administer system_/state_diagram.png>]
+<graphics/UI/Gate_KIOSK.png, id=977, 1441.63594pt x 652.68843pt>
+File: graphics/UI/Gate_KIOSK.png Graphic file (type png)
+<use graphics/UI/Gate_KIOSK.png>
+Package pdftex.def Info: graphics/UI/Gate_KIOSK.png  used on input line 1088.
+(pdftex.def)             Requested size: 145.66786pt x 65.94989pt.
+<graphics/UI/Student.png, id=978, 516.42938pt x 285.31593pt>
+File: graphics/UI/Student.png Graphic file (type png)
+<use graphics/UI/Student.png>
+Package pdftex.def Info: graphics/UI/Student.png  used on input line 1094.
+(pdftex.def)             Requested size: 145.6788pt x 80.48434pt.
+<graphics/UI/Visitor_1.png, id=979, 785.18344pt x 371.13657pt>
+File: graphics/UI/Visitor_1.png Graphic file (type png)
+<use graphics/UI/Visitor_1.png>
+Package pdftex.def Info: graphics/UI/Visitor_1.png  used on input line 1100.
+(pdftex.def)             Requested size: 145.676pt x 68.85739pt.
+<graphics/UI/Visitor_2.png, id=980, 540.51938pt x 301.125pt>
+File: graphics/UI/Visitor_2.png Graphic file (type png)
+<use graphics/UI/Visitor_2.png>
+Package pdftex.def Info: graphics/UI/Visitor_2.png  used on input line 1107.
+(pdftex.def)             Requested size: 204.85515pt x 114.12543pt.
+<graphics/UI/Member_App.png, id=981, 1441.63594pt x 640.64343pt>
+File: graphics/UI/Member_App.png Graphic file (type png)
+<use graphics/UI/Member_App.png>
+Package pdftex.def Info: graphics/UI/Member_App.png  used on input line 1122.
+(pdftex.def)             Requested size: 320.13055pt x 142.26167pt.
+<graphics/UI/Operator_Portal.png, id=982, 1440.88312pt x 648.92438pt>
+File: graphics/UI/Operator_Portal.png Graphic file (type png)
+<use graphics/UI/Operator_Portal.png>
+Package pdftex.def Info: graphics/UI/Operator_Portal.png  used on input line 11
+35.
+(pdftex.def)             Requested size: 315.87398pt x 142.2588pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1143.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [49 <./graphics/UI/Gate_KIOSK.png> <./graphics/UI/Student.png> <./graphics/UI/
+Visitor_1.png> <./graphics/UI/Visitor_2.png>]
+<graphics/UI/System_Admin.png, id=994, 1439.3775pt x 642.14906pt>
+File: graphics/UI/System_Admin.png Graphic file (type png)
+<use graphics/UI/System_Admin.png>
+Package pdftex.def Info: graphics/UI/System_Admin.png  used on input line 1148.
+
+(pdftex.def)             Requested size: 318.88231pt x 142.26286pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1158.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [50 <./graphics/UI/Member_App.png> <./graphics/UI/Operator_Portal.png> <./grap
+hics/UI/System_Admin.png>]
+Overfull \hbox (101.97034pt too wide) in paragraph at lines 1163--1164
+\T5/lmtt/m/n/12 AccessControlService\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 OccupancyS
+ervice\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 TicketingService\T5/lmr/m/n/12 , \T5/lmt
+t/m/n/12 BillingService\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 IntegrationService
+ []
+
+<graphics/Deployment view/Deployment_view.png, id=1005, 2596.70125pt x 833.1125
+pt>
+File: graphics/Deployment view/Deployment_view.png Graphic file (type png)
+<use graphics/Deployment view/Deployment_view.png>
+Package pdftex.def Info: graphics/Deployment view/Deployment_view.png  used on 
+input line 1170.
+(pdftex.def)             Requested size: 432.48051pt x 138.75427pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1177.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[51]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1183.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [52 <./graphics/Deployment view/Deployment_view.png>]
+<graphics/Implementation view/Implementation_view.png, id=1017, 1860.9525pt x 7
+88.9475pt>
+File: graphics/Implementation view/Implementation_view.png Graphic file (type p
+ng)
+<use graphics/Implementation view/Implementation_view.png>
+Package pdftex.def Info: graphics/Implementation view/Implementation_view.png  
+used on input line 1201.
+(pdftex.def)             Requested size: 432.48051pt x 183.34412pt.
+
+Overfull \hbox (66.94511pt too wide) in paragraph at lines 1210--1211
+\T5/lmr/m/n/12 ma-tion. Con-sumes the \T5/lmtt/m/n/12 ITapCard\T5/lmr/m/n/12 , 
+\T5/lmtt/m/n/12 IIssueTicket \T5/lmr/m/n/12 and \T5/lmtt/m/n/12 IPay \T5/lmr/m/
+n/12 in-ter-faces ex-posed by \T5/lmtt/m/n/12 AccessController\T5/lmr/m/n/12 . 
+
+ []
+
+
+Overfull \hbox (20.11362pt too wide) in paragraph at lines 1211--1212
+[]\T5/lmr/bx/n/12 AccessController \T5/lmr/m/n/12 -- cen-tral co-or-di-na-tor f
+or en-try/exit. Ex-poses \T5/lmtt/m/n/12 ITapCard\T5/lmr/m/n/12 , \T5/lmtt/m/n/
+12 IIssueTicket\T5/lmr/m/n/12 ,
+ []
+
+
+Overfull \hbox (38.42325pt too wide) in paragraph at lines 1211--1212
+\T5/lmtt/m/n/12 IPay \T5/lmr/m/n/12 for the kiosks; con-sumes \T5/lmtt/m/n/12 I
+SsoVerify \T5/lmr/m/n/12 (HC-MUT_SSO), \T5/lmtt/m/n/12 IOccupancy \T5/lmr/m/n/1
+2 (\T5/lmtt/m/n/12 OccupancyService\T5/lmr/m/n/12 )
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1212.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[53]
+Overfull \hbox (19.6108pt too wide) in paragraph at lines 1222--1223
+\T5/lmr/m/n/12 BKPay adapter. Ex-poses \T5/lmtt/m/n/12 IRunBillingCycle\T5/lmr/
+m/n/12 ; con-sumes \T5/lmtt/m/n/12 IPolicyLookup \T5/lmr/m/n/12 (\T5/lmtt/m/n/1
+2 PolicyManager\T5/lmr/m/n/12 ),
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1223.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[54 <./graphics/Implementation view/Implementation_view.png (PNG copy)>]
+Overfull \hbox (16.25621pt too wide) in paragraph at lines 1233--1234
+\T5/lmr/m/n/12 through MQTT (NFR-10). Pro-vides \T5/lmtt/m/n/12 ISensorStream \
+T5/lmr/m/n/12 con-sumed by \T5/lmtt/m/n/12 OccupancyController\T5/lmr/m/n/12 . 
+
+ []
+
+
+Overfull \hbox (2.242pt too wide) in paragraph at lines 1234--1235
+\T5/lmr/m/n/12 state, per-sists to the time-series store and pushes the new ag-
+gre-gate to \T5/lmtt/m/n/12 ElectronicSign\T5/lmr/m/n/12 .
+ []
+
+
+Overfull \hbox (19.27475pt too wide) in paragraph at lines 1236--1237
+\T5/lmtt/m/n/12 IEventStream\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 IApplyAction\T5/lm
+r/m/n/12 ; emits au-then-ti-cated com-mands to \T5/lmtt/m/n/12 MonitoringContro
+ller\T5/lmr/m/n/12 . 
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1246.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[55]
+Overfull \hbox (21.4258pt too wide) in paragraph at lines 1246--1247
+\T5/lmr/m/n/12 pub-lished ver-sion on the \T5/lmtt/m/n/12 ConfigurationBus \T5/
+lmr/m/n/12 and sup-ports roll-back. Ex-poses \T5/lmtt/m/n/12 IPolicyAdmin\T5/lm
+r/m/n/12 . 
+ []
+
+
+Overfull \hbox (10.00807pt too wide) in paragraph at lines 1249--1250
+[]\T5/lmr/bx/n/12 ConfigurationBus \T5/lmr/m/n/12 -- pub-lish/subscribe chan-ne
+l used to broad-cast con-fig-u-ra-tion changes
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1281.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+[56]
+<graphics/Class diagram/class_diagram.png, id=1037, 3706.84875pt x 1321.93875pt
+>
+File: graphics/Class diagram/class_diagram.png Graphic file (type png)
+<use graphics/Class diagram/class_diagram.png>
+Package pdftex.def Info: graphics/Class diagram/class_diagram.png  used on inpu
+t line 1284.
+(pdftex.def)             Requested size: 432.48051pt x 154.2285pt.
+
+Overfull \hbox (24.65935pt too wide) in paragraph at lines 1292--1293
+\T5/lmtt/m/n/12 AdminConsoleUI\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 MemberAppUI\T5/l
+mr/m/n/12 , \T5/lmtt/m/n/12 SsoClient\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 DataCoreC
+lient\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 BkPayClient\T5/lmr/m/n/12 , \T5/lmtt/m/n/
+12 MqttAdapter\T5/lmr/m/n/12 . 
+ []
+
+
+Overfull \hbox (0.93161pt too wide) in paragraph at lines 1293--1294
+[]\T5/lmr/bx/n/12 Control classes: \T5/lmtt/m/n/12 AccessController\T5/lmr/m/n/
+12 , \T5/lmtt/m/n/12 TicketingController\T5/lmr/m/n/12 , \T5/lmtt/m/n/12 Occupa
+ncyController\T5/lmr/m/n/12 ,
+ []
+
+
+Overfull \hbox (1.1796pt too wide) in alignment at lines 1305--1309
+ [] [] [] 
+ []
+
+
+Overfull \hbox (1.1796pt too wide) in alignment at lines 1309--1313
+ [] [] [] 
+ []
+
+
+Overfull \hbox (1.1796pt too wide) in alignment at lines 1313--1316
+ [] [] [] 
+ []
+
+
+Overfull \hbox (1.1796pt too wide) in alignment at lines 1316--1319
+ [] [] [] 
+ []
+
+
+Overfull \hbox (1.1796pt too wide) in alignment at lines 1319--1339
+ [] [] [] 
+ []
+
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1339.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[57 <./graphics/Class diagram/class_diagram.png (PNG copy)>]
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1339.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[58]
+Overfull \hbox (4.53445pt too wide) in paragraph at lines 1360--1361
+[]|\T5/lmr/bx/n/10 Status|  
+ []
+
+
+Overfull \hbox (5.25232pt too wide) in alignment at lines 1358--1362
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (4.53445pt too wide) in paragraph at lines 1364--1365
+[]|\T5/lmr/bx/n/10 Status 
+ []
+
+
+Overfull \hbox (2.08409pt too wide) in paragraph at lines 1364--1365
+\T5/lmr/m/it/10 (cont.)|  
+ []
+
+
+Overfull \hbox (5.25232pt too wide) in alignment at lines 1362--1366
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (5.25232pt too wide) in alignment at lines 1366--1369
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (5.25232pt too wide) in alignment at lines 1369--1372
+ [] [] [] [] [] [] [] 
+ []
+
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 1374.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 1374.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 1374.
+
+Overfull \hbox (7.22833pt too wide) in paragraph at lines 1384--1384
+\T5/lmr/m/n/10 ING_PAYMENT; 
+ []
+
+
+Overfull \hbox (17.79364pt too wide) in paragraph at lines 1384--1384
+\T5/lmtt/m/n/10 PENDING_PAYMENT\T5/lmr/m/n/10 ; 
+ []
+
+
+Overfull \hbox (5.25232pt too wide) in alignment at lines 1372--1400
+ [] [] [] [] [] [] [] 
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1400.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[59]
+ignored error: Infinite glue shrinkage found in box being split
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1400.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 37.70004pt, for example:
+(fancyhdr)                \setlength{\headheight}{37.70004pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.70004pt}.
+
+[60]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1411.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [61]
+File: graphics/UI/Student.png Graphic file (type png)
+<use graphics/UI/Student.png>
+Package pdftex.def Info: graphics/UI/Student.png  used on input line 1416.
+(pdftex.def)             Requested size: 204.85811pt x 113.17963pt.
+File: graphics/UI/Gate_KIOSK.png Graphic file (type png)
+<use graphics/UI/Gate_KIOSK.png>
+Package pdftex.def Info: graphics/UI/Gate_KIOSK.png  used on input line 1423.
+(pdftex.def)             Requested size: 204.84132pt x 92.74016pt.
+File: graphics/UI/Visitor_1.png Graphic file (type png)
+<use graphics/UI/Visitor_1.png>
+Package pdftex.def Info: graphics/UI/Visitor_1.png  used on input line 1438.
+(pdftex.def)             Requested size: 204.84975pt x 96.82735pt.
+File: graphics/UI/Visitor_2.png Graphic file (type png)
+<use graphics/UI/Visitor_2.png>
+Package pdftex.def Info: graphics/UI/Visitor_2.png  used on input line 1445.
+(pdftex.def)             Requested size: 204.85515pt x 114.12543pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1455.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [62]
+File: graphics/UI/Member_App.png Graphic file (type png)
+<use graphics/UI/Member_App.png>
+Package pdftex.def Info: graphics/UI/Member_App.png  used on input line 1458.
+(pdftex.def)             Requested size: 320.13055pt x 142.26167pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1465.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [63]
+File: graphics/UI/Operator_Portal.png Graphic file (type png)
+<use graphics/UI/Operator_Portal.png>
+Package pdftex.def Info: graphics/UI/Operator_Portal.png  used on input line 14
+68.
+(pdftex.def)             Requested size: 315.87398pt x 142.2588pt.
+File: graphics/UI/System_Admin.png Graphic file (type png)
+<use graphics/UI/System_Admin.png>
+Package pdftex.def Info: graphics/UI/System_Admin.png  used on input line 1478.
+
+(pdftex.def)             Requested size: 318.88231pt x 142.26286pt.
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1496.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [64]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1507.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [65]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1521.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [66]
+File: graphics/hcmut.png Graphic file (type png)
+<use graphics/hcmut.png>
+Package pdftex.def Info: graphics/hcmut.png  used on input line 1523.
+(pdftex.def)             Requested size: 20.0pt x 20.19826pt.
+ [67]
+runsystem(latexminted cleantemp  --timestamp 20260513110931 FAD58DE7366495DB465
+0CFEFAC2FCD61)...disabled (restricted).
+
+
+
+enddocument/afterlastpage (AED): lastpage setting LastPage.
+(main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 415C1E2ACE46E2F405C4B154E949F1DA;24047.
+ ) 
+Here is how much of TeX's memory you used:
+ 51005 strings out of 467870
+ 1207069 string characters out of 5417388
+ 1920581 words of memory out of 5000000
+ 78793 multiletter control sequences out of 15000+600000
+ 745376 words of font info for 115 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 99i,25n,108p,1553b,1305s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.
+pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx1
+2.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmm
+i10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/l
+mmi12.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm
+/lmr10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmr12.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmr7.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+lm/lmri10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/lm/lmri12.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmsy10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/lm/lmtk10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmtt10.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/lm/lmtt12.pfb><C:/Users/Windows/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (67 pages, 4590496 bytes).
+PDF statistics:
+ 1231 PDF objects out of 1440 (max. 8388607)
+ 279 named destinations out of 1000 (max. 500000)
+ 1213 words of extra memory for PDF output out of 10000 (max. 10000000)
+

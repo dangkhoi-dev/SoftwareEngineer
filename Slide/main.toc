@@ -1,0 +1,12 @@
+\beamer@sectionintoc {1}{1. Project Description}{4}{0}{1}
+\beamer@sectionintoc {2}{2. Functional Requirements}{9}{0}{2}
+\beamer@sectionintoc {3}{3. Non-functional Requirements}{15}{0}{3}
+\beamer@sectionintoc {4}{4. Use-Case Diagrams}{19}{0}{4}
+\beamer@sectionintoc {5}{5. Activity Diagrams}{31}{0}{5}
+\beamer@sectionintoc {6}{6. Sequence Diagrams}{36}{0}{6}
+\beamer@sectionintoc {7}{7. State-chart Diagrams}{43}{0}{7}
+\beamer@sectionintoc {8}{8. UI Design}{48}{0}{8}
+\beamer@sectionintoc {9}{9. Deployment \& Implementation View}{52}{0}{9}
+\beamer@sectionintoc {10}{10. Class Diagram}{58}{0}{10}
+\beamer@sectionintoc {11}{11. Test Cases}{62}{0}{11}
+\beamer@sectionintoc {12}{12. MVP Demo}{65}{0}{12}

@@ -1,0 +1,1865 @@
+% ============================================================
+%  IMPORTANT -- BUILD INSTRUCTIONS
+%  This report MUST be compiled with pdflatex (NOT xelatex / lualatex).
+%  The hcmut-report.cls uses [T5]{fontenc} + vntex which is the
+%  pdflatex pipeline for Vietnamese. xelatex would route Vietnamese
+%  characters to the wrong font and produce "Missing character" warnings.
+%
+%  Recommended build (Windows / MiKTeX / TeXLive):
+%     latexmk -C main.tex
+%     latexmk -pdf main.tex
+%  or, equivalently, two passes by hand:
+%     pdflatex main.tex
+%     pdflatex main.tex
+% ============================================================
+
+\documentclass[oneside,final]{hcmut-report}
+\usepackage{codespace} % Required for inserting images
+\usepackage{mathtools}
+\usepackage{subcaption}
+\usepackage{gensymb,textcomp}
+\usepackage{array,longtable,multicol,multirow,siunitx,tabularx}
+\usepackage{enumitem}
+\usepackage{caption,float}
+\usepackage[export]{adjustbox}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usepackage{mwe}
+\usepackage{amsmath}
+\usepackage{graphicx}         % Để thu nhỏ phương trình bằng \resizebox
+\usepackage{listings}         % Để dùng \lstinline cho text code
+\usepackage{lmodern}          % Latin Modern fonts -- full T5 Vietnamese support
+\usepackage{xcolor}
+% Note: cls already loads [T5]{fontenc} and [utf8]{inputenc} via vntex,
+% so we do NOT re-declare them here (re-loading [T1]{fontenc} after T5
+% would cause Vietnamese characters to fall back to T1 which has no glyphs
+% for ễ, ấ, Đ, ạ, ặ, ũ, ầ, ả, ă, ư, ơ -> "Missing character" warnings).
+\usepackage{changepage}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{needspace}
+\pgfplotsset{compat=1.18}
+
+% Cho phép trang ngắn (không justify dọc) -> giảm khoảng trắng cuối trang khi
+% figure/longtable bị đẩy sang trang sau.
+\raggedbottom
+
+% Nới lỏng ngưỡng float trên một trang để LaTeX dễ đặt 2 figure trên cùng 1 trang
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+% --- Graphics search path -------------------------------------------------
+% Order matters: the new feature folders come first so the most up-to-date
+% images take precedence over the older snapshots stored in graphics/old/.
+\graphicspath{%
+  {./}%
+  {graphics/}%
+  {graphics/Access Parking/}%
+  {graphics/Handle Parking Session/}%
+  {graphics/monitor parking operation/}%
+  {graphics/administer system_/}%
+  {graphics/Class diagram/}%
+  {graphics/Deployment view/}%
+  {graphics/Implementation view/}%
+  {graphics/UI/}%
+  {graphics/old/}%
+}
+
+% Enable 4-level numbering (e.g. 1.4.2.1, 4.1.1.1) and 4-level TOC depth.
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+% Make \paragraph appear as a numbered, non-indented heading.
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                     {2.0ex \@plus 0.5ex \@minus 0.2ex}%
+                                     {0.6ex \@plus 0.2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% ----- UI mockup helper ---------------------------------------------------
+% Use \mockupfig{filename.png} inside a subfigure. The image is resolved
+% through the \graphicspath search list, so any file present in
+% graphics/UI/, graphics/Access Parking/, etc. is rendered automatically.
+\newcommand{\mockupfig}[1]{%
+  \includegraphics[width=\textwidth, height=5cm, keepaspectratio]{#1}%
+}
+
+% ----- Generic figure helper ---------------------------------------------
+% Use \figifexists{filename}{width-fraction} for any diagram. The image is
+% resolved via the \graphicspath search list defined in the preamble.
+\newcommand{\figifexists}[2]{%
+  \includegraphics[width=#2\textwidth, max height=0.78\textheight, keepaspectratio]{#1}%
+}
+% --------------------------------------------------------------------------
+
+\coursename{Software Engineering}
+\title{Smart Parking System for University Campus}
+\advisor{&Nguyễn Thành Công&}
+\stuname{%
+& Nguyễn Tấn Đạt  & 2352235  \\
+& Đặng Quang Dũng & 2352205 \\
+& Bùi Trần Hải Đăng & 2352248 \\
+& Nguyễn Đình Dương & 2352217 \\
+& Trần Phan Đăng Khôi & 2352626\\
+& Võ Hoàng Lam Yên & 2353365\\
+}
+\date{MAY 11, 2026}
+
+\begin{document}
+\coverpage
+
+\begingroup
+  \setstretch{0.9}
+  \setlength{\parskip}{4pt}
+  \setlength{\baselineskip}{12pt}
+  \cleardoublepage
+  \tableofcontents
+\endgroup
+
+\cleardoublepage
+
+\section*{Member list \& Workload}
+\addcontentsline{toc}{section}{Member list \& Workload}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|l|c|c|}
+        \hline
+        \textbf{No.} & \textbf{Fullname} & \textbf{Student ID} & \textbf{\% done} \\
+        \hline
+        1 & Nguyễn Tấn Đạt        & 2352235 & 100\% \\ \hline
+        2 & Đặng Quang Dũng       & 2352205 & 100\% \\ \hline
+        3 & Bùi Trần Hải Đăng     & 2352248 & 100\% \\ \hline
+        4 & Nguyễn Đình Dương     & 2352217 & 100\% \\ \hline
+        5 & Trần Phan Đăng Khôi   & 2352626 & 100\% \\ \hline
+        6 & Võ Hoàng Lam Yên      & 2353365 & 100\% \\ \hline
+    \end{tabular}
+    \caption{Member list \& workload}
+\end{table}
+
+\clearpage
+
+% ==========================================================================
+% 1. PROJECT DESCRIPTION (Preface, Domain, Stakeholders, Benefits, Scope)
+% ==========================================================================
+\section{Project Description}
+
+\subsection{Preface}
+In the context of Ho Chi Minh City University of Technology (HCMUT), a campus that serves tens of thousands of daily parking activities involving undergraduate students, graduate students, doctoral candidates, faculty members, staff, and external visitors, the traditional parking management approach has revealed several severe limitations. Common issues include congestion at the entry and exit gates during peak hours, difficulties in identifying available parking spaces inside very large and partially obstructed lots, lack of real-time visibility for users and operators, and inefficient as well as fragmented parking fee management that is often spread across paper tickets, manual logbooks, and isolated cashier desks.
+
+Based on this practical situation, our team decided to develop a \textbf{Smart Parking Management System for University Campus (IoT-SPMS)}, which applies Internet of Things (IoT) technologies together with modern software engineering principles. This project is carried out as part of the Software Engineering course (SE252), with the dual objective of addressing a real-world problem within a university environment and applying the theoretical knowledge learned in class, including requirements analysis, system design, modelling techniques, architectural patterns, software process modelling, and verification \& validation.
+
+The IoT-SPMS aims to automate the parking entry and exit processes through automatic identification of HCMUT members via their official ID cards, monitor parking slot occupancy in near real time through edge sensors and an MQTT-based gateway layer, support internal traffic guidance within the campus through dynamic electronic signage, and integrate the parking fee calculation and payment mechanisms with the university's existing financial platforms. The system is designed to serve multiple user groups with different characteristics and privileges, while remaining reliable under real-world constraints such as high user concurrency, heterogeneous users, intermittent connectivity of IoT devices, and the operational requirement to keep the gates moving even when the central authentication service is temporarily unreachable.
+
+From a system-integration perspective, the IoT-SPMS is designed to operate in conjunction with HCMUT's existing technological infrastructure. User authentication is handled through the university's centralised single sign-on system (\texttt{HCMUT\_SSO}), while personal and role-related information is synchronised from the central data source (\texttt{HCMUT\_DATACORE}) in a strictly read-only manner to ensure data consistency and security. All parking activities and financial transactions are persisted to a tamper-evident audit log to support management, auditing, and reporting purposes, and the monthly billing pipeline is hooked into the internal payment platform \textbf{BKPay} so that members do not have to interact with a third-party gateway. Within the scope of this course project, our team focuses on the system model, requirements specification, architectural design and a demonstration through a Minimum Viable Product (MVP); nevertheless, the requirements and usage scenarios are defined in a realistic manner, allowing the system to be extended and implemented in an actual campus environment in the future.
+
+\subsection{Project Detail Context}
+
+\subsubsection{Domain Context}
+In each academic term at Ho Chi Minh City University of Technology, a large number of vehicles enter and exit the campus on a daily basis, including those of students, faculty members, staff and visitors. The increasing vehicle density, combined with limited parking capacity, creates significant challenges in managing parking operations efficiently. To address issues such as traffic congestion, inefficient use of parking space, lack of real-time availability information and fragmented fee management, the Smart Parking Management System is proposed as a centralised software solution. The system aims to support: (i) automated access control through ID-card-based authentication and visitor tickets; (ii) near real-time monitoring of parking slots through IoT sensors and gateways; (iii) user guidance within the campus through dynamic electronic signage; and (iv) integrated parking fee management, thereby improving operational efficiency and user experience in a scalable and sustainable manner.
+
+\subsubsection{Overview of IoT-SPMS}
+The Smart Parking Management System provides a comprehensive digital platform to manage parking operations within the university campus. The system supports automated vehicle access control, real-time monitoring of parking slot occupancy through IoT sensors, dynamic guidance for drivers, and integrated parking fee calculation and payment management for different user groups.
+
+\emph{Firstly}, the system centralises and streamlines parking operations by automating entry and exit processes, continuously collecting occupancy data from parking sensors and presenting up-to-date parking availability to users and parking operators. Students, faculty members, staff and visitors can quickly identify available parking areas, reducing search time and internal traffic congestion. \emph{Secondly}, the IoT-SPMS ensures security and data consistency by integrating with the existing university infrastructure, including centralised authentication services and core data systems. Role-based access control (RBAC) is enforced to distinguish between end users, parking operators, and system administrators, while all parking activities and transactions are accurately recorded and traceable. \emph{Thirdly}, the platform supports monitoring and management through aggregated statistics, logs and reports on parking usage, traffic flow and financial transactions. These insights assist administrators in evaluating system performance, optimising parking resource allocation and adjusting operational policies. \emph{Optionally}, the system can be extended with advanced features such as intelligent parking guidance, predictive occupancy analysis and enhanced user notification services. By providing an integrated, reliable and data-driven parking management solution, IoT-SPMS aims to improve operational efficiency, enhance user experience and support the long-term modernisation of campus infrastructure.
+
+\subsection{Stakeholders and Needs}
+Stakeholders of the IoT-SPMS include university members (students, graduate students, doctoral candidates, faculty members and staff), visitors, parking operators, system administrators and the IT Department. Each stakeholder group plays a distinct role in the parking ecosystem and has specific needs that the system must address to ensure operational efficiency, user satisfaction and long-term sustainability.
+
+\subsubsection{Learners (Students, Graduate Students, and Doctoral Candidates)}
+\paragraph{Role.}
+Learners are the primary end users of the parking system. They use campus parking facilities on a daily basis for academic activities and access the parking facilities using their official identification cards, which are integrated with the campus infrastructure. Parking activities of learners are accumulated over a predefined billing period, after which the system automatically computes the corresponding fees and initiates payment requests through BKPay.
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Fast and convenient access to parking areas without long waiting times.
+    \item Real-time information about parking availability per zone.
+    \item Clear guidance to available parking zones within the campus.
+    \item Transparent and accurate calculation of parking fees.
+    \item Consolidated billing information for periodic payment via BKPay.
+    \item Notifications or alerts related to parking status or payment requirements.
+\end{itemize}
+
+\subsubsection{Faculty Members and Staff}
+\paragraph{Role.}
+Faculty members and staff are regular users of the parking facilities and may have specific parking privileges based on institutional policies. They access the system using their official identification cards integrated with the campus infrastructure. Parking privileges and pricing policies for faculty and staff may vary depending on institutional regulations and must therefore be configurable by authorised administrators.
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Reliable and prioritised access to parking areas when applicable.
+    \item Consistent enforcement of parking policies and privileges.
+    \item Accurate tracking of parking usage for institutional reporting.
+    \item Flexible pricing or exemption policies configurable by administrators.
+\end{itemize}
+
+\subsubsection{Visitors}
+\paragraph{Role.}
+Visitors are temporary users who access campus parking facilities without permanent university credentials. In such situations, the system provides a temporary access mechanism at the entry gate, allowing the issuance of parking tickets and the management of parking sessions independent of the centralised authentication system.
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Simple and intuitive temporary access mechanisms at entry points.
+    \item Clear instructions for parking and fee payment.
+    \item Short-term parking session management independent of centralised authentication systems.
+\end{itemize}
+
+\subsubsection{Parking Operators}
+\paragraph{Role.}
+Parking operators are responsible for daily parking operations, including monitoring parking areas, assisting users, and handling exceptional cases such as users who temporarily do not possess their identification cards, lost tickets, stuck barriers, or sensor faults.
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Real-time monitoring of parking occupancy across different zones.
+    \item Tools to manage exceptional cases such as lost cards, temporary tickets and system errors.
+    \item Access to logs of entry, exit, and parking sessions.
+    \item Manual override capabilities for barrier gates and IoT devices.
+    \item Interfaces to support operational decision-making and issue resolution.
+\end{itemize}
+
+\subsubsection{System Administrators}
+\paragraph{Role.}
+System administrators are responsible for configuring and maintaining the IoT-SPMS, including managing user roles and permissions, setting parking policies, defining pricing structures and overseeing overall system operations. They ensure that all parking activities and financial transactions are properly logged to support auditing, reporting and compliance.
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Tools to configure parking privileges and pricing policies for different user groups.
+    \item Management of role-based access control across the system.
+    \item Aggregated reports on parking usage, revenue and peak-time congestion.
+    \item Data to support planning and optimisation of campus parking infrastructure.
+    \item Reliable statistics for long-term development strategies.
+    \item Audit logs of all system activities for compliance and traceability.
+\end{itemize}
+
+\subsubsection{IT Department}
+\paragraph{Role.}
+The IT Department manages the technical infrastructure and ensures secure and reliable system integration with the university's existing platforms (\texttt{HCMUT\_SSO}, \texttt{HCMUT\_DATACORE}, BKPay).
+
+\paragraph{Needs.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Integration with the centralised authentication system (\texttt{HCMUT\_SSO}).
+    \item Synchronisation with core data services (\texttt{HCMUT\_DATACORE}).
+    \item Integration with the university payment platform (BKPay).
+    \item Secure data transmission and storage (TLS, RBAC).
+    \item System scalability, reliability and fault tolerance.
+    \item Automation of monitoring, logging and reporting processes.
+\end{itemize}
+
+\subsection{Benefits}
+The implementation of the IoT-SPMS provides comprehensive benefits to all key stakeholders, ranging from learners and faculty to parking operators, system administrators and the university's IT infrastructure. These benefits go beyond the digitalisation of processes: they enhance operational efficiency, user satisfaction, safety, energy optimisation and long-term scalability of campus parking management.
+
+\subsubsection{Benefits for Learners}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Faster entry and exit:} Automated barrier control eliminates manual ticketing delays, significantly reducing wait times during peak hours.
+    \item \textbf{Real-time parking availability:} IoT sensor data provides up-to-date information on available slots, helping learners locate parking quickly without circling the lot.
+    \item \textbf{Intelligent guidance:} Electronic signage at entrances and key intersections directs drivers to available zones, reducing internal congestion.
+    \item \textbf{Transparent fee management:} Parking activities are automatically accumulated over billing periods, with fees computed and processed through BKPay.
+    \item \textbf{Seamless authentication:} Integration with \texttt{HCMUT\_SSO} allows learners to use their existing university credentials, eliminating the need for separate parking accounts.
+\end{itemize}
+
+\subsubsection{Benefits for Faculty Members and Staff}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Priority parking access:} Configurable parking privileges ensure that faculty and staff receive appropriate access based on institutional policies.
+    \item \textbf{Flexible pricing policies:} Administrators can define differentiated pricing or exemption rules for faculty and staff.
+    \item \textbf{Reliable tracking:} All parking activities are accurately recorded, providing transparent usage data for both personal tracking and institutional reporting.
+    \item \textbf{Reduced congestion:} Automated access control and real-time guidance minimise delays at gates and within parking areas.
+\end{itemize}
+
+\subsubsection{Benefits for Visitors}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Simple temporary access:} A straightforward mechanism for issuing temporary parking tickets independent of central authentication.
+    \item \textbf{Clear instructions:} Visitors receive clear guidance on parking procedures and fee payment.
+    \item \textbf{Independent session management:} Short-term parking sessions are managed without requiring university credentials.
+\end{itemize}
+
+\subsubsection{Benefits for Parking Operators}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Real-time monitoring:} A centralised dashboard provides live occupancy data across all parking zones, enabling operators to respond quickly to congestion or incidents.
+    \item \textbf{Exception handling tools:} The system supports edge cases such as lost cards, temporary tickets and hardware faults through intuitive operator interfaces.
+    \item \textbf{Manual override capability:} Operators can manually control barrier gates and IoT devices when automated logic is insufficient.
+    \item \textbf{Comprehensive logging:} All entry, exit, and parking events are recorded with timestamps and identifiers, supporting operational auditing and dispute resolution.
+    \item \textbf{Reduced workload:} Automation of routine tasks lets operators focus on exception handling and service improvement.
+\end{itemize}
+
+\subsubsection{Benefits for System Administrators}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Centralised configuration:} Administrators can manage user roles, parking policies and pricing structures from a unified platform.
+    \item \textbf{Data-driven decision making:} Aggregated reports on occupancy rates, revenue and peak-time congestion provide actionable insights.
+    \item \textbf{Audit and compliance:} Complete audit trails of all system activities ensure transparency and regulatory compliance.
+    \item \textbf{Scalable management:} The role-based access control system allows administrators to delegate operational tasks while maintaining oversight.
+    \item \textbf{Long-term planning support:} Historical usage data supports strategic decisions on campus infrastructure development.
+\end{itemize}
+
+\subsubsection{Benefits for the IT Department}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Seamless system integration:} Standardised integration with \texttt{HCMUT\_SSO} and \texttt{HCMUT\_DATACORE} reduces data fragmentation.
+    \item \textbf{Automated technical processes:} IoT device monitoring, event logging and alert dispatching are automated, minimising manual intervention.
+    \item \textbf{Security and compliance:} Centralised authentication via SSO strengthens data security and reduces unauthorised access risks.
+    \item \textbf{Fault tolerance and resilience:} The system gracefully handles sensor malfunctions, gateway disconnections and intermittent connectivity through fail-safe mechanisms.
+    \item \textbf{Support for scalability:} The modular architecture supports future extensions such as predictive occupancy analysis and AI-driven parking guidance.
+\end{itemize}
+
+Overall, the IoT-SPMS streamlines parking operations, reduces administrative workload, and improves the experience of all campus users. By centralising data, automating routine processes and integrating with existing university infrastructure, the system increases transparency and operational efficiency while enhancing safety and user satisfaction. It also provides a scalable foundation for future improvements such as predictive analytics, intelligent traffic management and expanded IoT capabilities across the campus.
+
+\subsection{Project Objectives and Scope}
+
+\subsubsection{Project Objectives}
+The Smart Parking Management System aims to improve the efficiency and usability of parking operations within the campus of Ho Chi Minh City University of Technology by providing an integrated and automated parking management solution. The main objectives of the project are:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Automating parking access control using university identification cards to reduce congestion at entry and exit gates.
+    \item Providing near real-time monitoring of parking slot occupancy through IoT sensors and gateways.
+    \item Supporting dynamic parking guidance via electronic signage to help users locate available parking spaces efficiently.
+    \item Centralising parking activity management, including monitoring, logging and reporting.
+    \item Automating parking fee aggregation and initiating payment through the university's internal platform, BKPay.
+    \item Ensuring secure integration with existing campus systems while maintaining reliability and scalability.
+\end{itemize}
+
+\subsubsection{Project Scope}
+The project scope defines the system functionalities included in the IoT-SPMS and the boundaries of the project.
+
+\paragraph{In-Scope Features.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Automated Access Control:} Entry and exit management using university identification cards.
+    \item \textbf{Temporary Visitor Access:} Ticket-based parking access for visitors and exceptional cases.
+    \item \textbf{Parking Occupancy Monitoring:} Collection and processing of parking slot occupancy data from IoT sensors.
+    \item \textbf{Parking Availability Display:} Real-time visualisation of parking availability through electronic signage.
+    \item \textbf{Parking Activity Logging:} Recording of parking sessions to support monitoring and reporting.
+    \item \textbf{Automated Billing:} Aggregation of parking fees and initiation of payment requests via BKPay.
+    \item \textbf{System Administration:} Management of parking policies, pricing rules and system configurations.
+\end{itemize}
+
+\paragraph{Out-of-Scope Features.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item Mobile navigation or map-based parking guidance applications.
+    \item Intelligent parking demand prediction or optimisation using artificial intelligence.
+    \item Integration with third-party payment platforms outside the university ecosystem.
+    \item Parking violation detection or automated penalty enforcement mechanisms.
+    \item Parking management beyond the university campus.
+\end{itemize}
+
+% ==========================================================================
+% 2. FUNCTIONAL REQUIREMENTS
+% ==========================================================================
+\section{Functional Requirements}
+Functional requirements define the specific behaviours, functions, and interactions the system must support. By integrating Internet of Things (IoT) technologies, the IoT-SPMS provides automatic access control, real-time monitoring of parking availability, dynamic traffic guidance and an automated billing mechanism. These functionalities are categorised into modules based on system capabilities and address the current parking challenges, handle high concurrency, and streamline daily operations across the \texttt{HCMUT} campus.
+
+\subsection{Access Control \& Offline Operation}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{FR-01: ID Card \& SSO Authentication.} The system must authenticate the access rights of internal members via ID cards integrated with the campus infrastructure, connecting directly to the \texttt{HCMUT\_SSO} service. The credential exchange must follow the institutional OAuth 2.0 contract, and the response must include the user's role so that the gate can apply the correct pricing policy.
+    \item \textbf{FR-02: Automatic Gate Control.} The system shall support automatic entry and exit recording by integrating with the campus infrastructure to control the barriers. Each successful authentication must be paired with a barrier-open command and an immutable gate event with timestamp, gate id and direction.
+    \item \textbf{FR-03: Temporary Access Management.} For visitors or exceptional cases (e.g., users without ID cards), the system must provide a temporary access mechanism at the entry gate. This includes issuing parking tickets (printed QR), managing parking sessions independent of centralised authentication services and recovering sessions through an operator when tickets are lost.
+\end{itemize}
+
+\subsection{IoT Data Processing}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{FR-04: Sensor Data Collection.} The system must collect data from sensors associated with each parking slot through local IoT gateways using standard communication protocols (MQTT/CoAP).
+    \item \textbf{FR-05: Real-time Status Update.} The system is required to process sensor data to detect occupancy status and maintain a near real-time view of parking availability with end-to-end latency under five seconds (NFR-03).
+    \item \textbf{FR-06: Fault Tolerance \& Error Handling.} The system must be resilient to sensor malfunctions, gateway disconnections, and delayed or inconsistent data to ensure continuous operation. Failed events must be re-queued for later replay rather than being silently dropped.
+\end{itemize}
+
+\subsection{Dynamic Guidance \& Real-time Display}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{FR-07: Real-time Capacity Computation.} The system must continuously compute the overall availability of each parking zone based on updated data from IoT gateways.
+    \item \textbf{FR-08: Electronic Signage Control.} The system must transmit control data streams to electronic signage at gates and intersections to dynamically display parking availability states (e.g., \emph{available}, \emph{nearly full}, \emph{full}).
+    \item \textbf{FR-09: Alternative Routing.} The system may provide directional information to alternative parking zones based on real-time system data when the requested zone is at capacity.
+\end{itemize}
+
+\subsection{Data Integration \& Billing Platform}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{FR-10: Read-Only Data Synchronisation.} The system must synchronise personal and role-related user information from \texttt{HCMUT\_DATACORE} using a strictly read-only mechanism (\texttt{SELECT}-only credentials) to ensure data consistency and security.
+    \item \textbf{FR-11: Automated Fee Computation.} The system must automatically aggregate members' parking activities over a predefined billing period and calculate the corresponding fees based on pricing policies (per role, per zone, per vehicle type).
+    \item \textbf{FR-12: BKPay Payment Initiation.} At the end of the billing cycle, the system must automatically generate and initiate payment requests through the internal \textbf{BKPay} platform, with retry-with-back-off on transient failures.
+\end{itemize}
+
+\subsection{System Administration \& Traceability}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{FR-13: Policy Configuration.} Authorised administrators must be able to configure parking privileges and pricing policies for different user categories and zones, with full version history and one-click rollback.
+    \item \textbf{FR-14: Role-Based Access Enforcement.} The system must enforce role-based access control \textbf{(RBAC)} to manage access rights for end users, parking operators and system administrators.
+    \item \textbf{FR-15: Audit \& Financial Logging.} All parking activities, gate operations and financial transactions must be thoroughly logged to ensure traceability, support auditing and generate statistical reports.
+\end{itemize}
+
+% ==========================================================================
+% 3. NON-FUNCTIONAL REQUIREMENTS
+% ==========================================================================
+\section{Non-functional Requirements}
+Non-functional requirements specify the quality attributes of the system that ensure it operates reliably under real-world conditions and meets institutional expectations. They are organised into general (user-facing) and other (operational) categories.
+
+\subsection{General Non-functional Requirements}
+
+\subsubsection{Performance \& Scalability}
+The system must handle a large number of daily parking activities involving undergraduate students, graduate students, doctoral candidates, faculty members, staff, and external visitors. It must operate reliably under high concurrency.
+
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{NFR-01: Authentication Response Time.} The system must process gate access quickly to avoid congestion at entry and exit points.
+    \begin{itemize}
+        \item \textit{Metric:} The authentication response and barrier opening must be completed in \textbf{$<$ 2 seconds} for 95\% of transactions.
+    \end{itemize}
+    \item \textbf{NFR-02: High Concurrency.} The system must support concurrent requests during peak hours across multiple gates.
+    \begin{itemize}
+        \item \textit{Metric:} The backend must handle at least \textbf{500 Requests Per Second (RPS)} without performance degradation.
+    \end{itemize}
+    \item \textbf{NFR-03: Real-time Data Synchronisation.} The system is required to maintain a near real-time view of parking availability.
+    \begin{itemize}
+        \item \textit{Metric:} The delay from sensor data collection to dynamic display updates on electronic signage must not exceed \textbf{5 seconds}.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Reliability \& Availability}
+The system must operate reliably under real-world constraints such as intermittent connectivity.
+
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{NFR-04: IoT Fault Tolerance.} The system must be resilient to sensor malfunctions, gateway disconnections and delayed or inconsistent data.
+    \begin{itemize}
+        \item \textit{Metric:} The central system remains operational and continues providing availability estimates even if up to \textbf{10\%} of local IoT gateways or sensors lose connection.
+    \end{itemize}
+    \item \textbf{NFR-05: Offline Capability.} The system provides a temporary access mechanism at the entry gate, allowing the issuance of parking tickets and the management of parking sessions independent of centralised authentication services.
+    \begin{itemize}
+        \item \textit{Metric:} Gate nodes must be able to store at least \textbf{10,000 parking sessions} locally during network outages and sync with the central server within \textbf{5 minutes} of connection restoration.
+    \end{itemize}
+    \item \textbf{NFR-06: System Uptime.}
+    \begin{itemize}
+        \item \textit{Metric:} The core parking management system must guarantee \textbf{99.9\%} availability (excluding scheduled maintenance).
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Security \& Privacy}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{NFR-07: Safe Data Integration.} Personal and role-related information is synchronised from \texttt{HCMUT\_DATACORE} in a read-only manner to ensure data consistency and security.
+    \begin{itemize}
+        \item \textit{Metric:} \textbf{100\%} of database/API connections to \texttt{HCMUT\_DATACORE} must strictly use \texttt{SELECT} (read-only) permissions.
+    \end{itemize}
+    \item \textbf{NFR-08: Role-Based Access Control (RBAC).} RBAC must be enforced to support different operational responsibilities, including end users, parking operators and system administrators.
+    \begin{itemize}
+        \item \textit{Metric:} \textbf{100\%} of administrative API endpoints must require and validate an active session token and user role before execution.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Other Non-functional Requirements}
+
+\subsubsection{Integrability}
+The smart parking system must integrate with HCMUT's existing technological infrastructure.
+
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{NFR-09: Platform Integration.} Authentication for university members shall be handled through \texttt{HCMUT\_SSO}, and fee payment requests through \textbf{BKPay}.
+    \begin{itemize}
+        \item \textit{Metric:} Integration must utilise standard \textbf{RESTful APIs} or \textbf{OAuth2.0} protocols to communicate with SSO and BKPay.
+    \end{itemize}
+    \item \textbf{NFR-10: IoT Communication Protocols.} Sensor data is collected and transmitted through local IoT gateways to the central system using standard communication protocols.
+    \begin{itemize}
+        \item \textit{Metric:} IoT hardware must utilise standard protocols such as \textbf{MQTT} or \textbf{CoAP} for data transmission.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Maintainability \& Traceability}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{NFR-11: Audit Logging.} All parking activities and financial transactions must be properly logged to ensure traceability and support auditing and reporting needs.
+    \begin{itemize}
+        \item \textit{Metric:} Financial and access logs must be retained securely for at least \textbf{12 months}, and generating a monthly audit report must take \textbf{$<$ 10 seconds}.
+    \end{itemize}
+\end{itemize}
+
+% ==========================================================================
+% 4. USE-CASE DIAGRAM
+% ==========================================================================
+\section{Use-Case Diagram}
+The use-case diagrams in this section illustrate the functional scope of each subsystem, showing the primary actors and the key use cases they interact with. Following the Preference template, we first present the whole-system overview and then drill down into the four major feature areas: \emph{Access Parking Facility}, \emph{Handle Parking Session}, \emph{Monitor Parking Operation}, and \emph{Administer System}. The main actors are HCMUT members (students, faculty, staff), visitors, parking operators, system administrators and the integration counterparts (\texttt{HCMUT\_SSO}, \texttt{HCMUT\_DATACORE}, BKPay, IoT Sensors, Electronic Signage, and the Time/Scheduler).
+
+\subsection{Feature: Access Parking Facility}
+
+\subsubsection{User Story}
+The user stories for this feature cover the entry/exit experience for both authenticated HCMUT members (ID-card holders) and external visitors (temporary-ticket holders).
+
+\paragraph{HCMUT Member.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As an HCMUT member, I want to enter and exit the parking facility by simply tapping my ID card so that I do not waste time queuing at the gate.
+    \item As an HCMUT member, I want the system to recognise my role (student / staff / faculty) so that the correct pricing policy is applied to my parking sessions.
+    \item As an HCMUT member, I want the gate to keep working even when the central authentication service is temporarily unavailable, so that I can still access the campus.
+\end{itemize}
+
+\paragraph{Visitor (Entry).}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As a visitor, I want to obtain a temporary parking ticket at the entry kiosk so that I can park my vehicle without prior registration.
+    \item As a visitor, I want the system to verify availability before issuing the ticket so that I am not directed to a full lot.
+    \item As a visitor, I want the operator to be able to assist me when my licence plate cannot be recognised automatically.
+\end{itemize}
+
+\paragraph{Visitor (Exit).}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As a visitor, I want to scan my temporary ticket at the exit kiosk and be shown the fee so that I can pay quickly.
+    \item As a visitor, I want to choose my payment method (BKPay QR, contactless, cash) so that I can pay with whatever I have on hand.
+    \item As a visitor, I want to be able to recover my session through an operator if my ticket is lost.
+\end{itemize}
+
+\subsubsection{Use-case Diagram}
+The diagram below zooms into the entry/exit interactions of HCMUT members and visitors. It exposes the \texttt{<<include>>} relationship between \emph{Authenticate Member via ID} and \emph{Check Parking Availability}, and the \texttt{<<extend>>} relationship for the \emph{Handle Invalid Card} exception path. The visitor flow leverages \emph{Give Temporary Ticket}, which itself includes \emph{Check Parking Availability} so that no ticket is issued when the lot is full.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{Access Parking Use-case.png}
+    \caption{Use-case diagram for Access Parking Facility.}
+    \label{fig:usecase-access}
+\end{figure}
+
+\subsubsection{Use-case using a Table Format}
+
+\needspace{12\baselineskip}
+\paragraph{UC-01: Check in / Check out with ID card}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-01: Check in/check out with ID card} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-01: Check in/check out with ID card (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & Allows an HCMUT member (student, staff, faculty) to enter or exit the parking facility automatically using their university ID card. \\
+    \hline
+    Actors & HCMUT member (Primary), HCMUT\_SSO (Secondary) \\
+    \hline
+    Preconditions &
+    \vspace{-0.3cm}
+    \begin{itemize}[leftmargin=*, noitemsep]
+        \item The system is operational and connected to the campus network.
+        \item The user possesses a valid HCMUT ID card.
+    \end{itemize} \vspace{-0.3cm} \\
+    \hline
+    Postconditions & The barrier is opened, the entry/exit event is logged, and the parking occupancy status is updated. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item Member scans their ID card at the RFID reader located at the gate.
+        \item The system captures the card ID and requests authentication via the \texttt{Authenticate via SSO} use case.
+        \item HCMUT\_SSO verifies the ID and returns a valid status along with the user's role.
+        \item The system verifies that the user has active parking privileges and checks for any violations.
+        \item The system logs the timestamp and location of the entry/exit event.
+        \item The system sends a signal to open the physical barrier.
+        \item The system triggers the \texttt{Update Occupancy status} use case to increment or decrement available slots.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{3a. Invalid or Unregistered Card:} The system displays an ``Access Denied'' message on the local screen. The barrier remains closed. \newline
+    \textbf{4a. System Offline (Network Outage):} The system validates the card against the locally cached synchronised data. If valid, it records the event locally and opens the barrier (to be synced later). \\
+\end{longtable}
+\endgroup
+
+\needspace{12\baselineskip}
+\paragraph{UC-03: Issue Temporary Ticket (Visitor Check-in)}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-03: Issue Temporary Ticket} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-03: Issue Temporary Ticket (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & Allows a visitor (or an HCMUT member without an ID card) to request a temporary parking ticket at the entry gate so that a parking session can be opened independently of the centralised authentication service. \\
+    \hline
+    Actors & Visitor (Primary), Parking Operator (Secondary), Sensor (Secondary) \\
+    \hline
+    Preconditions &
+    \vspace{-0.3cm}
+    \begin{itemize}[leftmargin=*, noitemsep]
+        \item The system is operational; the local gate node is online or able to operate in offline-buffer mode.
+        \item There is at least one available parking slot in the targeted parking zone (or the operator manually overrides).
+    \end{itemize} \vspace{-0.3cm} \\
+    \hline
+    Postconditions & A temporary ticket (ticket ID, timestamp, plate number, zone) is generated, printed/sent, the parking session is opened, and the barrier is opened. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item Visitor presses the ``Get Ticket'' button at the entry kiosk.
+        \item The system captures the vehicle plate via the camera and confirms the data with the visitor.
+        \item The system generates a unique ticket ID, encodes it onto a QR code, and prints the temporary ticket.
+        \item The system creates a new parking session record (status = \texttt{ACTIVE}) and stores it locally and on the central server.
+        \item The system signals the barrier controller to open the gate.
+        \item The system invokes the \texttt{Update Occupancy Status} use case to decrement the available slots count.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{2a. Plate not recognised:} The visitor inputs the plate number manually; the operator may verify on screen. \newline
+    \textbf{3a. Printer error:} The ticket QR code is sent to the visitor's phone via SMS/QR display on screen, and the operator is notified. \newline
+    \textbf{4a. Parking is full:} The system rejects the request, displays an alternative parking zone (FR-09), and the barrier remains closed. \\
+\end{longtable}
+\endgroup
+
+\needspace{12\baselineskip}
+\paragraph{UC-04: Process Parking Payment (Visitor Check-out)}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-04: Process Parking Payment (Visitor)} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-04: Process Parking Payment (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & At the exit gate, the visitor presents the temporary ticket, the system computes the parking fee for the active session and processes payment so the barrier can be opened. \\
+    \hline
+    Actors & Visitor (Primary), BKPay / On-site Payment Terminal (Secondary), Parking Operator (Secondary, for exceptions) \\
+    \hline
+    Preconditions &
+    \vspace{-0.3cm}
+    \begin{itemize}[leftmargin=*, noitemsep]
+        \item A valid \texttt{ACTIVE} parking session exists for the presented ticket.
+        \item The exit gate is operational and connected to the payment terminal.
+    \end{itemize} \vspace{-0.3cm} \\
+    \hline
+    Postconditions & The session is closed (\texttt{COMPLETED}), payment is recorded, the barrier is opened, and occupancy is updated. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item Visitor scans the temporary ticket QR code at the exit kiosk.
+        \item The system retrieves the open session and computes \(fee = duration \times rate\) using the active pricing policy.
+        \item The system displays the amount due on the payment terminal.
+        \item Visitor confirms and pays via QR/contactless/cash.
+        \item Payment terminal returns a success acknowledgement; the system records the transaction.
+        \item The system closes the session, opens the barrier, and triggers the \texttt{Update Occupancy Status} use case.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{1a. Lost ticket:} The visitor calls a Parking Operator who issues a manual session lookup by plate number. A penalty fee is applied. \newline
+    \textbf{4a. Payment declined:} The system retains the session as \texttt{PENDING\_PAYMENT}, prompts an alternate payment method, and notifies the operator after 3 failed attempts. \newline
+    \textbf{5a. Payment terminal offline:} The transaction is queued, the ticket is marked \texttt{UNSETTLED}, and the operator manually confirms exit. \\
+\end{longtable}
+\endgroup
+
+\subsection{Feature: Handle Parking Session}
+
+\subsubsection{User Story}
+The user stories for this feature cover the longer-running responsibilities of opening, accumulating and closing a parking session for HCMUT members, and the monthly auto-billing cycle.
+
+\paragraph{HCMUT Member.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As an HCMUT member, I want my parking duration to be tracked automatically so that I do not need to manually log my entries and exits.
+    \item As an HCMUT member, I want to receive a transparent monthly invoice so that I understand exactly what I am being charged for.
+    \item As an HCMUT member, I want to be able to settle the invoice via BKPay so that I can pay through a familiar campus channel.
+\end{itemize}
+
+\paragraph{System (Time/Scheduler).}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As the system, I want to aggregate sessions and compute fees on a fixed schedule so that billing is consistent and auditable.
+    \item As the system, I want to retry BKPay submissions on failure so that transient outages do not lose invoices.
+\end{itemize}
+
+\subsubsection{Use-case Diagram}
+The diagram below illustrates the auto-billing flow: the Time/Scheduler triggers the billing job, the system computes the fee against the active pricing policy, and a payment request is pushed to BKPay.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{use case diagram.png}
+    \caption{Use-case diagram for Handle Parking Session.}
+    \label{fig:usecase-handle}
+\end{figure}
+
+\subsubsection{Use-case using a Table Format}
+
+\needspace{12\baselineskip}
+\paragraph{UC-02: Auto-deduct Monthly Fee}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-02: Auto-deduct Monthly Fee} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-02: Auto-deduct Monthly Fee (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & The system automatically aggregates parking sessions for HCMUT members at the end of the month and initiates a payment request via the university's billing platform. \\
+    \hline
+    Actors & Time/Scheduler (Primary), HCMUT member, BKPAY (Secondary) \\
+    \hline
+    Preconditions & It is the designated billing date (e.g., the last day of the month). User parking logs have been recorded. \\
+    \hline
+    Postconditions & Total fee is calculated, and a payment request is successfully pushed to BKPAY for the user to fulfil. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item The Time/Scheduler actor triggers the monthly billing job.
+        \item The system queries all completed parking sessions for the current month for each HCMUT member.
+        \item The system calculates the total fee based on the active pricing policy (configured by Admin) and the member's role (e.g., student vs. staff rate).
+        \item The system generates a consolidated billing invoice for the member.
+        \item The system connects to BKPAY API and pushes the payment request.
+        \item The system updates the internal billing status to ``Pending Payment''.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{5a. BKPAY API Unreachable:} The system pauses the billing job for the affected batches, logs the connection error, and schedules a retry after 15 minutes. \\
+\end{longtable}
+\endgroup
+
+\subsection{Feature: Monitor Parking Operation}
+
+\subsubsection{User Story}
+The user stories for this feature cover the live supervision of the parking facility by the Parking Operator (MPO).
+
+\paragraph{Parking Operator.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As a parking operator, I want a real-time dashboard of parking occupancy and gate events so that I can detect issues quickly.
+    \item As a parking operator, I want to be alerted when a sensor or IoT gateway goes offline so that I can dispatch maintenance.
+    \item As a parking operator, I want to override gates and sessions in exceptional cases (e.g.\ stuck barrier, lost ticket) so that traffic keeps flowing.
+    \item As a parking operator, I want every action I take to be recorded in an audit log so that the system stays accountable.
+\end{itemize}
+
+\subsubsection{Use-case Diagram}
+The diagram below details the responsibilities of the Parking Operator and their integration with external systems (\texttt{HCMUT\_SSO}, \texttt{HCMUT\_DATACORE}, BKPay, IoT Devices/Sensors). It refines four high-level use cases into more concrete ones: \emph{View Real-time Parking Status}, \emph{Generate Usage \& Financial Reports}, \emph{Monitor System Health} (sensor and gateway availability), and \emph{Manage Dynamic Signage} (manual override and rule configuration).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{use-case_diagram_mpo.png}
+    \caption{Use-case diagram for Monitor Parking Operation.}
+    \label{fig:usecase-mpo}
+\end{figure}
+
+\subsubsection{Use-case using a Table Format}
+
+\needspace{12\baselineskip}
+\paragraph{UC-05: Monitor Parking Operations (MPO)}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-05: Monitor Parking Operations} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-05: Monitor Parking Operations (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & The Parking Operator monitors live parking activity, supervises gates and IoT sensors, and intervenes when exceptions occur (e.g.\ stuck barrier, sensor malfunction, lost ticket). \\
+    \hline
+    Actors & Parking Operator (Primary), Sensor / IoT Gateway (Secondary), Electronic Signage (Secondary) \\
+    \hline
+    Preconditions &
+    \vspace{-0.3cm}
+    \begin{itemize}[leftmargin=*, noitemsep]
+        \item Operator is authenticated to the operator console with role \texttt{MPO}.
+        \item The monitoring dashboard service is online.
+    \end{itemize} \vspace{-0.3cm} \\
+    \hline
+    Postconditions & Operator actions are persisted to the audit log; affected sessions/devices reach a consistent state. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item Operator opens the live monitoring dashboard.
+        \item The system streams real-time occupancy, gate events, and sensor health data from the IoT gateway.
+        \item Operator filters events by zone/gate or alarm severity.
+        \item When an alarm is raised (e.g.\ ``sensor offline > 60s''), the system highlights the device on the floor map.
+        \item Operator selects a corrective action (acknowledge, dispatch maintenance, force-open barrier, override session).
+        \item The system applies the action, re-publishes the new state to electronic signage, and appends an entry to the audit log.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{2a. IoT gateway disconnected:} The system displays cached state with a ``stale'' badge and falls back to manual barrier control. \newline
+    \textbf{5a. Override requires admin approval:} The system records the request and notifies a System Administrator before applying the change. \\
+\end{longtable}
+\endgroup
+
+\subsection{Feature: Administer System}
+
+\subsubsection{User Story}
+The user stories for this feature cover the configuration and governance responsibilities of the System Administrator.
+
+\paragraph{System Administrator.}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item As an administrator, I want to define and update pricing policies (per role, per zone) so that the billing engine reflects the latest institutional regulations.
+    \item As an administrator, I want to manage user roles and operator permissions so that role-based access control (RBAC) is enforced correctly.
+    \item As an administrator, I want to configure the integration with \texttt{HCMUT\_SSO}, \texttt{HCMUT\_DATACORE} and BKPay so that the system stays connected to campus services.
+    \item As an administrator, I want to inspect the audit log so that I can investigate exceptions and produce statistical reports.
+\end{itemize}
+
+\subsubsection{Use-case Diagram}
+The diagram below highlights the administrator-facing use cases (\emph{Manage Pricing Policy}, \emph{Manage Roles}, \emph{Configure Integration}, \emph{Inspect Audit Log}) together with the included \emph{Authenticate Admin via SSO}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{use_case_admin.png}
+    \caption{Use-case diagram for Administer System.}
+    \label{fig:usecase-admin}
+\end{figure}
+
+\subsubsection{Use-case using a Table Format}
+
+\needspace{12\baselineskip}
+\paragraph{UC-Admin-01: Manage Pricing Policy}
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\bfseries}p{0.25\textwidth}|p{0.68\textwidth}|}
+    \hline
+    Use Case ID \& Name & \textbf{UC-Admin-01: Manage Pricing Policy} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Use Case ID \& Name & \textbf{UC-Admin-01: Manage Pricing Policy (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    Brief Description & Allows the System Administrator to create, validate, publish and roll back pricing policies that the Billing service consumes. \\
+    \hline
+    Actors & System Administrator (Primary), HCMUT\_SSO (Secondary), Billing Service (Secondary) \\
+    \hline
+    Preconditions &
+    \vspace{-0.3cm}
+    \begin{itemize}[leftmargin=*, noitemsep]
+        \item Administrator is authenticated through HCMUT\_SSO with the role \texttt{ADMIN}.
+        \item The Admin Console is online.
+    \end{itemize} \vspace{-0.3cm} \\
+    \hline
+    Postconditions & A new policy version is persisted, broadcast to the Billing Service, and recorded in the audit log. \\
+    \hline
+    Main Success Scenario &
+    \vspace{-0.3cm}
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item Administrator opens the Admin Console and navigates to ``Pricing Policies''.
+        \item The system displays the active and historical policy versions.
+        \item Administrator creates a new draft (rate per role, per zone, effective date).
+        \item The system validates the draft (no overlapping ranges, mandatory fields).
+        \item Administrator publishes the draft.
+        \item The system stores the new version, marks the previous one as \texttt{SUPERSEDED}, broadcasts the change to the Billing Service, and appends an audit entry.
+    \end{enumerate} \vspace{-0.3cm} \\
+    \hline
+    Alternate Flows &
+    \textbf{4a. Validation failed:} The system highlights the invalid fields and keeps the draft open. \newline
+    \textbf{6a. Rollback:} Administrator selects an earlier version; the system re-publishes it as the new active version after confirmation. \\
+\end{longtable}
+\endgroup
+
+% ==========================================================================
+% 5. ACTIVITY DIAGRAMS
+% ==========================================================================
+\section{Activity Diagrams}
+An activity diagram is a behavioural UML diagram that models the \emph{control flow} (and optionally the \emph{object flow}) of a process. Compared with a flowchart, it formalises concurrency through fork/join nodes, partitions responsibilities through swim-lanes, and supports decision/merge nodes, signals and time triggers. We use activity diagrams to make explicit \emph{what happens between two stable states of the system}, particularly when several actors collaborate (HCMUT member, gate, IoT gateway, central server).
+
+\subsection{Access Parking Facility}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{activity diagram for hcmut_members.png}
+    \caption{Activity diagram for an HCMUT member checking in/out with an ID card.}
+    \label{fig:ad-hcmut}
+\end{figure}
+\noindent The diagram captures the happy path through SSO authentication and the offline fallback when the central authentication service cannot be reached (NFR-04, NFR-05). The decision node ``SSO reachable?'' splits the flow between the online branch (where the SSO token is exchanged for a role claim) and the offline branch (where the cached manifest validates the card). Both branches reconverge on the gate-open action so that the post-condition is preserved regardless of connectivity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{acitivity diagram for visitors.vpd.png}
+    \caption{Activity diagram for visitors (issue ticket, park, pay, exit).}
+    \label{fig:ad-visitor}
+\end{figure}
+\noindent The fork/join near the payment step illustrates the parallel interaction between the visitor and the BKPay/payment terminal; the retry loop bounds attempts to three (per UC-04 alternate flow 4a). The diagram also exposes the camera-based plate confirmation step, which lets the operator verify the photo against the printed ticket if the OCR confidence drops below the configured threshold.
+
+\subsection{Handle Parking Session}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{Activity diagram.png}
+    \caption{Activity diagram for the monthly billing cycle and session handling.}
+    \label{fig:ad-handle-session}
+\end{figure}
+\noindent The activity diagram models the time-triggered billing job: aggregation of all open sessions, fee computation against the active \texttt{PricingPolicy}, invoice generation, and the synchronous push to BKPay with retry-with-back-off on failure (UC-02 alternate flow 5a). Two swim-lanes -- \emph{BillingController} and \emph{BKPay Adapter} -- separate the internal aggregation logic from the external integration boundary, which keeps the dependency direction clear when the system is later refactored or scaled out.
+
+\subsection{Monitor Parking Operation}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{activity_diagram_mpo.png}
+    \caption{Activity diagram for the Parking Operator monitoring workflow.}
+    \label{fig:ad-mpo}
+\end{figure}
+\noindent The diagram shows three concurrent observation tracks (occupancy, gate events, sensor health) merging into a unified alarm-handling flow. The decision node ``requires admin approval?'' realises the security control mandated by UC-05's alternate flow: any operator action whose blast radius exceeds a configurable threshold (e.g.\ force-closing an entire zone) is paused until an administrator confirms.
+
+\subsection{Administer System}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{activity_diagram.png}
+    \caption{Activity diagram for Admin Interface and Policy Configuration Module.}
+    \label{fig:ad-admin}
+\end{figure}
+\noindent The expected swim-lanes are: \emph{Admin}, \emph{Admin Console UI}, \texttt{PolicyManager}, \emph{Audit Log} and \texttt{ConfigurationBus}. Decision nodes cover validation failure, draft vs.\ publish, and the broadcast acknowledgement from each downstream service. A merge node funnels the success and rollback paths back into the audit-log append action so that every policy change is tracked, regardless of how it terminates.
+
+% ==========================================================================
+% 6. SEQUENCE DIAGRAMS
+% ==========================================================================
+\section{Sequence Diagrams}
+A sequence diagram captures the time-ordered interaction between objects/actors. It is the primary artefact used during detailed design to verify that the responsibilities expressed in the use-case scenario can be realised by a concrete distribution of components, showing synchronous/asynchronous messages, activation bars and combined fragments (\texttt{alt}, \texttt{opt}, \texttt{loop}, \texttt{par}). One sequence diagram is provided per individual use-case scenario.
+
+\subsection{Access Parking Facility}
+The two flows below capture the entry path for an HCMUT member and the corresponding exit path; together they realise the main and alternative scenarios of UC-01.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence_diagram_hcmutmember_entry.png}
+    \caption{Sequence diagram -- HCMUT member entry via ID card (UC-01 main flow).}
+    \label{fig:sd-hcmut-entry}
+\end{figure}
+\noindent The diagram shows the gate reader forwarding the card identifier to the Access Controller, which delegates authentication to the HCMUT\_SSO adapter. On success, the OccupancyService is consulted before the barrier driver is signalled and the gate event is appended to the audit log.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence_diagram__hcmut_mem_exit.png}
+    \caption{Sequence diagram -- HCMUT member exit via ID card (UC-01 exit flow).}
+    \label{fig:sd-hcmut-exit}
+\end{figure}
+\noindent During exit, the same Access Controller closes the open ParkingSession, the BillingController records a debt entry against the member's account, and the barrier is released. Failures are caught by an \texttt{alt} block that falls back to operator-assisted exit.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence_diagram_entry_visitors.png}
+    \caption{Sequence diagram -- Visitor entry and temporary ticket issuance (UC-03).}
+    \label{fig:sd-visitor-entry}
+\end{figure}
+\noindent The visitor sequence introduces a TicketingController that prints the QR ticket and opens an offline-capable ParkingSession; a \texttt{break} fragment handles printer failure by falling back to SMS-based ticket delivery.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence diagram for visitor exit.png}
+    \caption{Sequence diagram -- Visitor exit, fee computation and payment (UC-04).}
+    \label{fig:sd-visitor-exit}
+\end{figure}
+\noindent The visitor exit flow is split into three \texttt{alt} branches (BKPay QR, contactless and cash). Each branch ultimately re-joins on \emph{closeSession()} and \emph{openBarrier()} to keep the post-condition consistent across payment modes.
+
+\subsection{Handle Parking Session}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{Sequence diagram.png}
+    \caption{Sequence diagram -- monthly billing cycle (Time/Scheduler $\rightarrow$ BillingService $\rightarrow$ BKPay).}
+    \label{fig:sd-handle-session}
+\end{figure}
+\noindent The lifelines cover the Time/Scheduler, \texttt{BillingController}, \texttt{PricingPolicy}, \texttt{Invoice}, \texttt{BkPayClient} and the audit log. An \texttt{alt} fragment models the BKPay-unreachable branch, in which the BillingController flips the invoice state to \texttt{PENDING\_RETRY} and schedules an exponential back-off; once BKPay returns, the asynchronous callback transitions the invoice to \texttt{PAID} and emits a settlement notification to the member.
+
+\subsection{Monitor Parking Operation}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence_diagram_mpo.png}
+    \caption{Sequence diagram -- parking operator monitoring and intervention.}
+    \label{fig:sd-mpo}
+\end{figure}
+\noindent The Operator console subscribes to the live event stream emitted by \texttt{MonitoringController}; a \texttt{loop} fragment refreshes the floor map every second. When the operator selects an override action, an explicit RBAC pre-check (\texttt{authorize(role=MPO)}) is asserted before the change is applied to the IoTGateway. The audit log is appended on both the request and acknowledgement edges of the interaction.
+
+\subsection{Administer System}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{sequence_diagram.png}
+    \caption{Sequence diagram -- Admin interactions including policy update, data synchronisation, and report generation.}
+    \label{fig:sd-admin}
+\end{figure}
+\noindent The diagram explicitly includes the RBAC pre-check (\texttt{authorize(role=ADMIN)}) and the asynchronous fan-out of the new policy version to the \texttt{BillingService}. A \texttt{break} fragment captures the validation-failed branch in which the new draft is rejected and the previous policy remains active.
+
+% ==========================================================================
+% 7. STATE-CHART DIAGRAMS
+% ==========================================================================
+\section{State-chart Diagrams}
+A Harel state-chart describes the lifecycle of a single object. It is particularly useful when the same entity has to react differently to the same input depending on its current internal state. Each diagram exposes the object's \emph{states}, the \emph{transitions} that connect them and, on every transition, the triggering \emph{event}, an optional guard \texttt{[cond]} and an optional effect / action. We also use the standard UML pseudostates -- \emph{initial} ($\bullet$) and \emph{final} ($\circledcirc$) markers, \emph{choice} for dynamic branching, \emph{fork/join} for short-lived parallel regions and \emph{shallow history} (H) so that a sub-state can be resumed after an interrupt -- and we group related states into \emph{composite states} when it makes the diagram easier to read.
+
+\subsection{Access Parking Facility}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,max height=0.78\textheight,keepaspectratio]{state-chart diagram for accessing parking via ID card.png}
+    \caption{State-chart -- parking session via ID card.}
+    \label{fig:st-idcard}
+\end{figure}
+\noindent The chart distinguishes the \texttt{IDLE} entry gate, the transient \texttt{Authenticating} state, and the \texttt{Parked} steady state. A guarded transition \texttt{[isValid]} drives the move to \texttt{Parked}, while the offline-cache fallback is modelled as a self-loop with a side effect that appends the event to the local replay queue.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,max height=0.78\textheight,keepaspectratio]{state-chart diagram for temporary ticket.png}
+    \caption{State-chart -- temporary ticket lifecycle.}
+    \label{fig:st-tempticket}
+\end{figure}
+\noindent The temporary-ticket lifecycle progresses from \texttt{ISSUED} (right after the QR is printed) through \texttt{ACTIVE} (vehicle parked), \texttt{PENDING\_PAYMENT} (visitor at exit kiosk) and finally \texttt{COMPLETED}; the lost-ticket branch transitions to \texttt{UNSETTLED} until the operator manually closes the session.
+
+\subsection{Handle Parking Session}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,max height=0.78\textheight,keepaspectratio]{State-chart diagram.png}
+    \caption{State-chart -- lifecycle of a parking session / invoice (\texttt{ACTIVE} $\rightarrow$ \texttt{COMPLETED} $\rightarrow$ \texttt{INVOICED} $\rightarrow$ \texttt{PAID}/\texttt{OVERDUE}).}
+    \label{fig:st-handle-session}
+\end{figure}
+\noindent The state-chart distinguishes the parking-session lifecycle (driven by gate events) from the invoice lifecycle (driven by the billing schedule and BKPay callbacks); the two are linked by the \texttt{COMPLETED} $\rightarrow$ \texttt{INVOICED} transition that fires at the end of every billing cycle. A separate region tracks BKPay retries, so that retry attempts do not interfere with the underlying parking-session state.
+
+\subsection{Monitor Parking Operation}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,max height=0.78\textheight,keepaspectratio]{state_diagram_mpo.png}
+    \caption{State-chart -- operator console session.}
+    \label{fig:st-mpo}
+\end{figure}
+\noindent The console session moves between \texttt{Idle}, \texttt{Monitoring}, \texttt{Handling Alarm} and \texttt{Awaiting Approval}. The \texttt{Awaiting Approval} state implements the four-eyes principle for high-impact actions; the entry effect notifies the on-call administrator and starts a configurable timeout.
+
+\subsection{Administer System}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,max height=0.78\textheight,keepaspectratio]{state_diagram.png}
+    \caption{State-chart -- lifecycle of an Admin session.}
+    \label{fig:st-admin}
+\end{figure}
+\noindent The admin session lifecycle covers \texttt{Unauthenticated}, \texttt{Configuring}, \texttt{Validating}, \texttt{Publishing} and \texttt{Audit-Reviewing}. The transition \texttt{Validating} $\rightarrow$ \texttt{Configuring} is the validation-failed loop; the transition \texttt{Publishing} $\rightarrow$ \texttt{Configuring} after a rollback is also modelled so that admins can revert to a previous policy without leaving the console.
+
+% ==========================================================================
+% 8. UI / UX DESIGN
+% ==========================================================================
+\section{User Interface (UI/UX)}
+The user interface is designed around four user roles: HCMUT member, visitor, parking operator and system administrator. We follow widely-accepted UX guidelines (Nielsen's heuristics, Material Design hierarchy, and a 4-second task-completion budget at the gate) so that the system can be operated even in dense traffic conditions and short interaction windows. Wireframes and high-fidelity mock-ups were produced in Figma; representative screens are reproduced below.
+
+\subsection{Authentication}
+The authentication screens (role picker and login form) are intentionally minimal: a single role selector dispatches the user to the relevant landing page, and the login form delegates the credential exchange to the HCMUT SSO portal so that no password ever touches the parking system directly.
+
+\subsection{Access Parking Facility}
+Screen flow:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Gate kiosk (HCMUT member).} Idle screen $\rightarrow$ ``Tap your ID card'' prompt $\rightarrow$ Welcome / role banner $\rightarrow$ Barrier opening animation $\rightarrow$ Idle.
+    \item \textbf{Gate kiosk (Visitor).} Idle screen $\rightarrow$ Plate confirmation $\rightarrow$ Ticket preview / QR print $\rightarrow$ Barrier opening $\rightarrow$ Idle.
+    \item \textbf{Exit kiosk (Visitor).} Scan ticket $\rightarrow$ Fee summary $\rightarrow$ Payment method (QR / contactless / cash) $\rightarrow$ Receipt $\rightarrow$ Barrier opening.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \mockupfig{Gate_KIOSK.png}
+        \caption{Gate Kiosk}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \mockupfig{Student.png}
+        \caption{Member check-in}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \mockupfig{Visitor_1.png}
+        \caption{Visitor plate input}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Visitor_2.png}
+        \caption{Visitor ticket generated}
+    \end{subfigure}
+    \caption{UI mock-up -- entry kiosks for HCMUT members and Visitors.}
+    \label{fig:ui-gate}
+\end{figure}
+
+\subsection{Handle Parking Session}
+Screen flow:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Mobile/Web for HCMUT member.} Login (SSO) $\rightarrow$ Current session $\rightarrow$ Monthly summary $\rightarrow$ BKPay deep-link.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Member_App.png}
+    \caption{UI mock-up -- Member self-service app (current session, monthly summary, BKPay deep-link).}
+    \label{fig:ui-member-app}
+\end{figure}
+
+\subsection{Monitor Parking Operation}
+Screen flow:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Operator dashboard.} Login (SSO) $\rightarrow$ Live floor map $\rightarrow$ Event stream / alarm panel $\rightarrow$ Detail drawer (per slot/gate) $\rightarrow$ Action menu (acknowledge / override / dispatch).
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Operator_Portal.png}
+    \caption{UI mock-up -- Operator dashboard.}
+    \label{fig:ui-mpo}
+\end{figure}
+
+\subsection{Administer System}
+Screen flow:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Admin console.} Login $\rightarrow$ Pricing policies $\rightarrow$ Role mapping $\rightarrow$ Audit \& report.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{System_Admin.png}
+    \caption{UI mock-up -- Admin configuration console.}
+    \label{fig:ui-admin}
+\end{figure}
+
+% ==========================================================================
+% 9. DEPLOYMENT VIEW
+% ==========================================================================
+\section{Deployment View}
+The deployment view describes how the software components are physically allocated to the execution nodes (servers, devices, networks). Its main goals are to expose the runtime topology, the communication channels and the non-functional concerns (availability, scalability, security boundaries).
+
+The IoT-SPMS is structured as a \textbf{layered, event-driven micro-service architecture} organised into five tiers, each of which corresponds to one physical or logical zone of the deployment topology:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Edge layer.} ESP32-class IoT nodes drive RFID readers at the gate, ultrasonic/IR sensors above each slot, and digital electronic signage. They communicate northbound through MQTT/CoAP (NFR-10) and are powered over Ethernet (PoE+) to simplify deployment.
+    \item \textbf{Gateway layer.} A local IoT gateway aggregates several edges, performs first-level filtering, persists the last $N$~minutes of events for offline operation (NFR-04, NFR-05) and tunnels traffic to the cloud over an IPsec VPN with HTTPS/4G fail-over.
+    \item \textbf{Core service layer.} A set of stateless backend services exposed through REST/gRPC: \texttt{AccessControlService}, \texttt{OccupancyService}, \texttt{TicketingService}, \texttt{BillingService}, \texttt{IntegrationService} (SSO, DATACORE, BKPay), \texttt{AuditService}. They run inside Docker containers on a Kubernetes cluster with horizontal autoscaling.
+    \item \textbf{Data layer.} A relational store (PostgreSQL 15) for transactional data (sessions, invoices, audit), a time-series store for telemetry, and a cache (Redis) for hot occupancy state and authenticated sessions.
+    \item \textbf{Presentation layer.} The operator dashboard, admin console and member self-service mobile/web app, consuming the core services through an API gateway over HTTPS.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{Deployment_view.png}
+    \caption{Deployment view of the IoT-SPMS (edge $\rightarrow$ gateway $\rightarrow$ core cluster $\rightarrow$ integration tier $\rightarrow$ client tier).}
+    \label{fig:deployment}
+\end{figure}
+
+\subsection{Backend Infrastructure}
+The backend tier spans two physical zones: an \emph{Edge Network} located at each parking facility and a \emph{Cloud environment} hosted on AWS. The edge network (parking LAN, \texttt{192.168.1.0/24}) consists of an IoT gateway / edge firewall that performs NAT and IPsec VPN tunnelling between the local site and the cloud over HTTPS or 4G fail-over. An L2 PoE switch distributes power and data over Cat6 cabling to the ESP32 barrier controllers (Wi-Fi 2.4\,GHz or LAN) and the AI cameras used for licence-plate recognition. The cloud tier is logically segmented into three subnets: a public DMZ (\texttt{10.0.1.0/24}) hosting the Application Load Balancer with SSL/TLS termination and routing for HTTP (TCP 80) and MQTT (TCP 8883); an application subnet running the Docker workloads (API server, MQTT broker, Redis bridge); and a private database subnet (\texttt{10.0.3.0/24}) reachable only via PostgreSQL (TCP 6482) and Redis-over-TLS from the application subnet.
+
+\subsection{Frontend Client Applications}
+The frontend tier provides end-user interfaces hosted on client appliances and delivered over HTTPS from the cloud application server. The \emph{Mobile App} is a React Native application distributed via the iOS and Android stores; it supports parking search, reservation, payment, and navigation. The \emph{Dashboard} is a React web application hosted on a CDN and accessed via standard browsers; it provides management and reporting capabilities for operators and administrators. Both clients communicate exclusively over HTTPS, and authentication is performed against \texttt{HCMUT\_SSO}. The application server runs inside a Docker Container Runtime on an EC2 instance and exposes modules for \emph{Account \& Auth}, \emph{Admin}, \emph{Parking}, \emph{Payment}, \emph{IoT Control}, \emph{Navigation}, \emph{EV Charging} (bonus) and \emph{Reporting}.
+
+\subsection{Database Layer}
+The data persistence layer is deployed across two device groups: an internal Data Server and external Cloud Services accessed through well-defined APIs. The PostgreSQL 15 RDBMS hosts three logical databases (\emph{Account}, \emph{Parking}, \emph{System}) with an asynchronous streaming replica for read scalability. The Redis cache (port 6379 over TLS) holds three in-memory stores: \emph{Live Slots} (real-time occupancy), \emph{IoT States} (latest sensor readings pushed by the MQTT bridge) and \emph{Sessions} (authenticated user session tokens). External services include the HCMUT SSO authentication provider (OAuth 2.0), the DataCore student information REST API, and the BKPay banking API for member periodic billing and visitor on-spot QR transfers.
+
+\noindent The deployment topology is summarised by:
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Parking edge cluster} (per parking lot): RFID reader, slot sensors, electronic signage, all connected to a local gateway over Wi-Fi/PoE.
+    \item \textbf{Gateway node:} a Linux-based industrial PC in each parking facility, running the MQTT broker, an event buffer (SQLite) and the ``offline access'' service that realises NFR-05.
+    \item \textbf{Core cluster:} a Kubernetes cluster (3 master, $\geq$2 workers) hosting the back-end micro-services with horizontal autoscaling. Stateful services (databases, message broker) run as managed services.
+    \item \textbf{Integration tier:} secure VPN tunnels to \texttt{HCMUT\_SSO}, \texttt{HCMUT\_DATACORE} (read-only, NFR-07) and \texttt{BKPay}.
+    \item \textbf{Client tier:} operator dashboards on workstations at each gate, web/mobile clients for HCMUT members, and electronic signage at intersections.
+\end{itemize}
+
+% ==========================================================================
+% 10. DEVELOPMENT / IMPLEMENTATION VIEW
+% ==========================================================================
+\section{Development / Implementation View}
+The development view shows how the system is decomposed into modules from a developer's standpoint (packages, libraries, build units). It is the primary artefact for staffing planning and for organising the source-code repository. The four functional areas are realised by four cohesive sub-systems described below; each sub-section contains the component diagram and the description of every component it introduces. The same diagram (Figure~\ref{fig:dev-overview}) consolidates the cross-feature view, including the two cross-cutting components (the unified UI client and the shared Data Persistence layer).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{Implementation_view.png}
+    \caption{Overall component diagram for the IoT-SPMS (four feature subsystems plus UI and Data Persistence).}
+    \label{fig:dev-overview}
+\end{figure}
+
+\subsection{Access Parking Facility}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{GateKioskUI} -- presentation layer at the entry/exit kiosk: ``Tap card'' prompt, plate-confirmation panel, ticket preview / fee-summary screen and the barrier-opening animation. Consumes the \texttt{ITapCard}, \texttt{IIssueTicket} and \texttt{IPay} interfaces exposed by \texttt{AccessController}.
+    \item \textbf{AccessController} -- central coordinator for entry/exit. Exposes \texttt{ITapCard}, \texttt{IIssueTicket}, \texttt{IPay} for the kiosks; consumes \texttt{ISsoVerify} (HCMUT\_SSO), \texttt{IOccupancy} (\texttt{OccupancyService}) and \texttt{ITicketStore} (\texttt{TicketingController}) to authenticate the actor, check availability and persist the session.
+    \item \textbf{TicketingController} -- generates a unique ticket id, encodes it as a QR code and persists a \texttt{ParkingSession} (\texttt{ACTIVE}). Provides \texttt{ITicketStore}, \texttt{ISettleTicket} consumed by \texttt{AccessController} (entry) and \texttt{BillingController} (exit). Falls back to the local SQLite buffer on the gateway node when the central server is unreachable (NFR-05).
+    \item \textbf{BarrierActuator} -- thin driver around the physical barrier; provides \texttt{IOpenBarrier} (synchronous open), used by \texttt{AccessController} after a successful tap or payment.
+    \item \textbf{HCMUT\_SSO Adapter} -- integration component mapping the campus SSO contract to the \texttt{ISsoVerify} interface. Includes a local cache to support the offline path (NFR-04, NFR-05).
+\end{itemize}
+
+\subsection{Handle Parking Session}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Time/Scheduler} -- triggers the monthly billing job at the configured cron time. Provides the \texttt{ITrigger} signal consumed by \texttt{BillingController}.
+    \item \textbf{BillingController} -- aggregates parking sessions, computes the fee using the active \texttt{PricingPolicy}, generates an \texttt{Invoice}, and pushes the payment request through the BKPay adapter. Exposes \texttt{IRunBillingCycle}; consumes \texttt{IPolicyLookup} (\texttt{PolicyManager}), \texttt{ISessionQuery} (\texttt{SessionRepository}) and \texttt{IPay} (\texttt{BKPay Adapter}).
+    \item \textbf{PricingPolicy / PolicyManager} -- holds the active and historical policy versions; exposes \texttt{IPolicyLookup} for the billing flow and \texttt{IPolicyAdmin} for the Admin console.
+    \item \textbf{Invoice / InvoiceRepository} -- persists invoice records and their states (\texttt{Pending Payment}, \texttt{Paid}, \texttt{Overdue}); exposes \texttt{IInvoiceStore}.
+    \item \textbf{BKPay Adapter} -- maps the internal payment request to the BKPay API; exposes \texttt{IPay} and a callback channel that updates invoice state on success or failure (with retry-with-back-off on the unreachable branch).
+    \item \textbf{MemberAppUI} -- self-service web/mobile screen where members consult their current session, monthly summary and BKPay deep-link. Consumes \texttt{IInvoiceQuery}, \texttt{ISessionQuery}.
+\end{itemize}
+
+\subsection{Monitor Parking Operation}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Sensor / IoTGateway} -- edge layer publishing slot occupancy and gate events through MQTT (NFR-10). Provides \texttt{ISensorStream} consumed by \texttt{OccupancyController}.
+    \item \textbf{OccupancyController} -- subscribes to the sensor stream, updates the in-memory state, persists to the time-series store and pushes the new aggregate to \texttt{ElectronicSign}. Exposes \texttt{IOccupancy} for queries from \texttt{AccessController}, \texttt{MonitoringController} and the dashboard.
+    \item \textbf{MonitoringController} -- back-end of the operator dashboard. Streams events with role-based filtering, raises alarms (e.g.\ ``sensor offline > 60 s'') and applies operator actions (acknowledge, dispatch, force-open). Exposes \texttt{IEventStream}, \texttt{IApplyAction}.
+    \item \textbf{OperatorDashboardUI} -- live floor map, alarm panel and detail drawer. Consumes \texttt{IEventStream}, \texttt{IApplyAction}; emits authenticated commands to \texttt{MonitoringController}.
+    \item \textbf{ElectronicSign Adapter} -- thin driver for digital signage at gates and intersections; consumes \texttt{IRender(state)} from \texttt{OccupancyController}.
+    \item \textbf{AuditController / AuditLog} -- appends every operator action and override request to a tamper-evident log. Exposes \texttt{IAudit}.
+\end{itemize}
+
+\subsection{Administer System}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{AdminConsoleUI} -- web front-end where the administrator manages pricing policies, role mappings, integration configuration and audit reports. Consumes \texttt{IPolicyAdmin}, \texttt{IRoleAdmin}, \texttt{IIntegrationAdmin}, \texttt{IAuditQuery}.
+    \item \textbf{PolicyManager} -- validates a new \texttt{PricingPolicy} draft, versions it, broadcasts the published version on the \texttt{ConfigurationBus} and supports rollback. Exposes \texttt{IPolicyAdmin}.
+    \item \textbf{RoleManager} -- centralises RBAC mappings; exposes \texttt{IRoleAdmin} and \texttt{IRoleCheck} (the latter consumed by every controller's authorisation guard).
+    \item \textbf{IntegrationConfigurator} -- stores the credentials and endpoints for HCMUT\_SSO, HCMUT\_DATACORE and BKPay; exposes \texttt{IIntegrationAdmin} (write) and provides the resolved configuration to the integration adapters.
+    \item \textbf{ConfigurationBus} -- publish/subscribe channel used to broadcast configuration changes (e.g.\ a new pricing version) to every subscriber service.
+    \item \textbf{AuditController / AuditLog} -- shared with the Monitor sub-system; the admin console exposes a dedicated \texttt{IAuditQuery} interface for filtered, role-based read access.
+\end{itemize}
+
+\subsection{Module Source Structure}
+The codebase is organised as a mono-repository with one top-level directory per deployable service. Each module exposes its public contract through a typed interface definition (OpenAPI specification or gRPC \texttt{.proto} file) and contains no compile-time dependency on the internals of any other module. Inter-module communication at runtime uses either synchronous REST/gRPC calls for request--response patterns or asynchronous MQTT messaging for IoT telemetry and event-driven notifications.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Module directory} & \textbf{Maps to component} \\
+        \hline
+        \texttt{access-service}     & AccessController / TicketingController \\ \hline
+        \texttt{billing-service}    & BillingController / PolicyManager      \\ \hline
+        \texttt{occupancy-service}  & OccupancyController / Sensor adapters  \\ \hline
+        \texttt{monitor-service}    & MonitoringController                   \\ \hline
+        \texttt{admin-service}      & RoleManager / IntegrationConfigurator  \\ \hline
+        \texttt{iot-bridge}         & MQTT/CoAP gateway and edge connectors  \\ \hline
+        \texttt{integration-service}& HCMUT\_SSO / DATACORE / BKPay adapters \\ \hline
+        \texttt{ui-web}             & OperatorDashboardUI / AdminConsoleUI   \\ \hline
+        \texttt{ui-mobile}          & MemberAppUI (React Native)             \\ \hline
+    \end{tabular}
+    \caption{Module-to-component mapping}
+\end{table}
+
+% ==========================================================================
+% 11. CLASS DIAGRAM & METHOD DESCRIPTION
+% ==========================================================================
+\section{Class Diagram \& Method Description}
+The class diagram captures the static structure of the logical view: classes, their attributes, operations and relationships (association, aggregation, composition, generalisation, dependency). Each member is shown with its UML \emph{visibility} -- \texttt{+} public, \texttt{-} private, \texttt{\#} protected, \texttt{\textasciitilde} package -- a typed return value where applicable, and a \emph{multiplicity} on every association end (e.g.\ \texttt{1..*} for ``a parking lot has at least one zone''). Aggregation is rendered with the empty-diamond ($\diamond$) and composition with the filled-diamond ($\blacklozenge$); abstract classes / interfaces are shown in italics or with the \texttt{\{abstract\}} constraint. For a system of this size we apply Domain-Driven Design and group classes into bounded contexts that map one-to-one onto the back-end services.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{class_diagram.png}
+    \caption{Class diagram of the IoT-SPMS -- entity, boundary and control classes grouped by bounded context.}
+    \label{fig:classdiagram}
+\end{figure}
+
+\noindent The main classes are summarised below.
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Entity classes:} \texttt{User}, \texttt{HcmutMember}, \texttt{Visitor}, \texttt{Vehicle}, \texttt{ParkingLot}, \texttt{ParkingZone}, \texttt{ParkingSlot}, \texttt{ParkingSession}, \texttt{TemporaryTicket}, \texttt{Invoice}, \texttt{PaymentTransaction}, \texttt{PricingPolicy}, \texttt{Role}, \texttt{Gate}, \texttt{Sensor}, \texttt{IoTGateway}, \texttt{ElectronicSign}, \texttt{AuditLog}.
+    \item \textbf{Boundary / interface classes:} \texttt{GateKioskUI}, \texttt{ExitKioskUI}, \texttt{OperatorDashboardUI}, \texttt{AdminConsoleUI}, \texttt{MemberAppUI}, \texttt{SsoClient}, \texttt{DataCoreClient}, \texttt{BkPayClient}, \texttt{MqttAdapter}.
+    \item \textbf{Control classes:} \texttt{AccessController}, \texttt{TicketingController}, \texttt{OccupancyController}, \texttt{BillingController}, \texttt{MonitoringController}, \texttt{AuditController}, \texttt{PolicyManager}.
+\end{itemize}
+
+\subsection{Class and Method Descriptions}
+The table below documents the main public methods for the most representative classes. The full table covering every operation in Figure~\ref{fig:classdiagram} should be added by each member for the class he/she is in charge of.
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{longtable}{%
+    |>{\raggedright\arraybackslash}p{0.22\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.36\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.34\textwidth}|}
+    \hline
+    \textbf{Class} & \textbf{Method signature} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Class} & \textbf{Method signature} & \textbf{Description (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    \texttt{Access\-Controller} & \texttt{authorize(cardId : String) : AccessResult} & Authenticates the card via \texttt{SsoClient}, validates parking privileges, opens the barrier, and emits a \texttt{GateEvent}. Realises FR-01, FR-02, NFR-01. \\
+    \hline
+    \texttt{Access\-Controller} & \texttt{handleOffline(cardId : String) : AccessResult} & Falls back to the locally-cached snapshot (last successful sync) and queues the event for replay. Realises NFR-05. \\
+    \hline
+    \texttt{Ticketing\-Controller} & \texttt{issueTicket(plate : String, zone : Zone) : TemporaryTicket} & Generates a unique ticket id, creates a \texttt{ParkingSession} with status \texttt{ACTIVE}, prints the QR code, opens the barrier, and updates occupancy. Realises FR-03, UC-03. \\
+    \hline
+    \texttt{Ticketing\-Controller} & \texttt{settleTicket(ticketId : String) : Receipt} & Computes the fee, calls \texttt{BkPayClient}, closes the session and updates occupancy. Realises UC-04. \\
+    \hline
+    \texttt{Occupancy\-Controller} & \texttt{onSensorEvent(e : SensorEvent) : void} & Processes a sensor reading, updates the in-memory state, persists to the time-series store, and pushes the new aggregate to the electronic signs. Realises FR-04, FR-05, FR-07, FR-08. \\
+    \hline
+    \texttt{Billing\-Controller} & \texttt{runMonthlyCycle(date : LocalDate) : BatchResult} & Aggregates parking sessions of all HCMUT members for the cycle, computes the fee using the active \texttt{PricingPolicy}, generates invoices and pushes them to BKPay. Realises FR-11, FR-12, UC-02. \\
+    \hline
+    \texttt{Monitoring\-Controller} & \texttt{streamEvents(filter : Filter) : EventStream} & Subscribes the operator dashboard to the relevant event topics, applies role-based filtering and rate-limits the stream. Realises UC-05. \\
+    \hline
+    \texttt{PolicyManager} & \texttt{updatePricingPolicy(p : PricingPolicy) : void} & Validates the policy, versions it, and broadcasts a configuration change event. Realises FR-13, NFR-08. \\
+    \hline
+    \texttt{AuditController} & \texttt{record(event : DomainEvent) : void} & Appends the event (signed) to the audit log; rejected if the role does not allow the action. Realises FR-15, NFR-11. \\
+    \hline
+\end{longtable}
+\endgroup
+
+% ==========================================================================
+% 12. TEST CASES
+% ==========================================================================
+\section{Test Cases}
+A test case formalises an experiment that confronts the system with a stimulus and checks the observed reaction against an expected one. We focus on the most critical use cases identified earlier and structure each test case using the \emph{ID, Description, Pre-condition, Steps, Expected Result, Actual Result, Status} template. The verdict legend follows the Preference template: \emph{PASS} -- actual result matches the expected result; \emph{FAIL} -- mismatch reported as a defect; \emph{N/T} -- test case not yet executed because the prototype does not yet expose the relevant UI; and \emph{Blocked} -- preconditions could not be set up.
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{longtable}{%
+    |>{\raggedright\arraybackslash}p{0.04\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.13\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.14\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.15\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.16\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.14\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.06\textwidth}|}
+    \hline
+    \textbf{ID} & \textbf{Description} & \textbf{Pre-condition} & \textbf{Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Description} & \textbf{Pre-condition} & \textbf{Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} \textit{(cont.)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    TC-01 & Successful HCMUT member entry & Member with valid card; SSO online & 1.~Tap card 2.~Wait for barrier & Barrier opens within 2~s; event logged & Barrier opens in $\sim$1.4~s; event recorded in audit log & Pass \\
+    \hline
+    TC-02 & Card revoked at SSO & Card present in cache but revoked at SSO & 1.~Tap card & ``Access Denied''; barrier closed; alarm in operator dashboard & Card rejected; barrier stays closed; alarm raised on dashboard & Pass \\
+    \hline
+    TC-03 & SSO outage -- offline access & Network to SSO down; cached data $<$24~h & 1.~Tap card 2.~Wait for barrier & Barrier opens; event queued; replayed when SSO is back & Barrier opens via cache; event queued and replayed once SSO restored & Pass \\
+    \hline
+    TC-04 & Visitor receives temporary ticket & Free slots in zone A & 1.~Press ``Get Ticket'' 2.~Confirm plate & Ticket printed with QR; session created; occupancy decremented & QR ticket printed; new \texttt{ACTIVE} session; occupancy $-1$ & Pass \\
+    \hline
+    TC-05 & Visitor pays at exit (success) & Active session for ticket T & 1.~Scan ticket 2.~Pay via BKPay & Fee computed; session closed; barrier opens & Fee computed correctly; session \texttt{COMPLETED}; barrier opens & Pass \\
+    \hline
+    TC-06 & Visitor pays at exit (decline) & Active session, BKPay rejects & 1.~Scan ticket 2.~Pay 3.~Retry $\times3$ & Session moved to PENDING\_PAYMENT; operator notified & Session marked \texttt{PENDING\_PAYMENT}; alarm shown on dashboard & Pass \\
+    \hline
+    TC-07 & Sensor malfunction $>$60~s & Slot~12 sensor offline & 1.~Wait 60~s on dashboard & Slot~12 marked \texttt{stale}; alarm raised in operator dashboard & Slot~12 transitions to \texttt{stale} at 62~s; alarm raised & Pass \\
+    \hline
+    TC-08 & Monthly billing run & Last day of month; sessions present & 1.~Trigger scheduler & Invoices created; BKPay receives requests; status \texttt{Pending Payment} & Invoices generated for all members; BKPay queue populated & Pass \\
+    \hline
+    TC-09 & RBAC -- operator cannot edit pricing & Operator session & 1.~Open admin console & 403 Forbidden; attempt logged in audit & Admin pricing screen returns 403; entry written to audit log & Pass \\
+    \hline
+    TC-10 & Performance -- gate access $<$2~s & 95\textsuperscript{th} percentile load & 1.~Run JMeter scenario 500~RPS & Latency $<$2~s for 95\% of taps (NFR-01) & p95 latency $\approx$1.8~s under 500~RPS; meets NFR-01 & Pass \\
+    \hline
+    TC-11 & Operator force-open barrier & MPO logged in; barrier stuck & 1.~Open IoT panel 2.~Force open & Override executed; audit entry with reason captured & Override executes within 1~s; audit log records staff id and reason & Pass \\
+    \hline
+    TC-12 & Admin updates pricing policy & Admin session; valid draft & 1.~Create draft 2.~Publish & New version active; previous version SUPERSEDED; broadcast to BillingService & New policy active across services within 2~s; audit log updated & Pass \\
+    \hline
+    TC-13 & Admin validation error & Admin session; negative price & 1.~Save draft & HTTP 400; error popup; draft kept open & 400 returned; error message shown; draft preserved & Pass \\
+    \hline
+\end{longtable}
+\endgroup
+
+% ==========================================================================
+% 13. MVP DEMONSTRATION
+% ==========================================================================
+\section{MVP for Project (Working Demonstration)}
+The team developed an MVP using HTML/JavaScript (front-end) and a lightweight Python back-end that hard-codes the illustrative data (no database is required by the project guidelines). The MVP exercises the five primary scenarios (UC-01 entry, UC-01 exit, UC-03 visitor entry, UC-04 visitor payment, UC-05 operator monitoring) and the monthly billing job (UC-02). The screen sequence below documents one full happy path through the system; alternative flows are reproduced in the demo video attached to the submission. Every screen is annotated with the use case it implements, the precondition that triggers the screen, and the post-condition that is observable on the device.
+
+\subsection{Step 1 -- HCMUT Member Entry (UC-01)}
+The HCMUT member walks up to the entry gate and presents their ID card to the RFID reader. The kiosk recognises the card within a few hundred milliseconds, displays a personalised welcome banner that includes the member's role (e.g.\ \emph{Student}, \emph{Faculty}, \emph{Staff}), and triggers a barrier-opening animation as the physical gate is signalled. Behind the scenes, the \texttt{AccessController} calls \texttt{HCMUT\_SSO} for authentication, decrements the available-slot counter on the \texttt{OccupancyService}, and appends a \texttt{GATE\_ENTRY} event to the audit log. The kiosk falls back to the locally cached manifest if \texttt{HCMUT\_SSO} is unreachable (NFR-05), so the gate keeps moving even during a network blip.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Student.png}
+        \caption{Member taps the ID card at the kiosk RFID reader.}
+        \label{fig:demo-step1a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Gate_KIOSK.png}
+        \caption{Kiosk shows the welcome / role banner while the barrier opens.}
+        \label{fig:demo-step1b}
+    \end{subfigure}
+    \caption{Demonstration -- HCMUT member entry via ID card (UC-01 main flow).}
+    \label{fig:demo-member}
+\end{figure}
+
+\subsection{Step 2 -- Visitor Entry, Ticket Issuance and Payment (UC-03, UC-04)}
+A visitor without an HCMUT ID pulls up to the kiosk and presses ``Get Ticket''. The camera captures the licence plate and asks the visitor to confirm it on screen. The \texttt{TicketingController} generates a unique ticket ID, encodes it as a QR code, prints the temporary ticket, and opens a new \texttt{ParkingSession} record in status \texttt{ACTIVE} before signalling the barrier. When the visitor returns at the exit kiosk and scans the QR ticket, the system computes the fee against the active \texttt{PricingPolicy}, displays the amount due on the payment terminal, and offers BKPay~QR, contactless or cash. After the payment terminal returns a success acknowledgement, the session moves to \texttt{COMPLETED}, the barrier opens, and the audit trail receives both the payment record and the exit event.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Visitor_1.png}
+        \caption{Visitor confirms the plate and receives a printed temporary ticket (UC-03).}
+        \label{fig:demo-step2a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Visitor_2.png}
+        \caption{Visitor pays at the exit kiosk via BKPay QR (UC-04).}
+        \label{fig:demo-step2b}
+    \end{subfigure}
+    \caption{Demonstration -- visitor entry, ticket issuance and payment.}
+    \label{fig:demo-visitor}
+\end{figure}
+
+\subsection{Step 3 -- Member Self-service App (UC-02)}
+HCMUT members can also consult their parking activity from the mobile/web self-service app. The app displays the currently active session (if any), an itemised monthly summary by zone and by day, and a deep-link that opens BKPay pre-populated with the outstanding invoice amount. The monthly billing cycle is run automatically by the Time/Scheduler -- it aggregates the member's sessions, computes the fee, generates an \texttt{Invoice} and pushes the payment request through the BKPay adapter (FR-11, FR-12, UC-02). If BKPay is temporarily unavailable, the invoice is marked \texttt{PENDING\_RETRY} and the billing job retries with an exponential back-off.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Member_App.png}
+    \caption{Demonstration -- member self-service app showing the current session, the monthly summary and the BKPay deep-link.}
+    \label{fig:demo-member-app}
+\end{figure}
+
+\subsection{Step 4 -- Operator Live Monitoring (UC-05)}
+The Parking Operator logs into the dashboard through HCMUT\_SSO. The landing screen renders a live floor map of every parking zone, an event-stream panel that surfaces gate operations and sensor alarms in real time, and a per-slot detail drawer that lets the operator drill down into a single sensor. When an alarm is raised (e.g.\ \emph{``Sensor offline $>$ 60s''} or \emph{``Stuck barrier''}), the affected device is highlighted on the floor map and the operator can acknowledge the alarm, dispatch maintenance, or force-open the barrier. All operator actions are written to the audit log; high-impact actions are gated behind a second-eyes approval from a System Administrator.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Operator_Portal.png}
+    \caption{Demonstration -- Parking Operator dashboard with live floor map, alarm panel and intervention controls (UC-05).}
+    \label{fig:demo-mpo}
+\end{figure}
+
+\subsection{Step 5 -- System Administrator Configuration (FR-13, UC-Admin-01)}
+The System Administrator opens the Admin Console after authenticating through HCMUT\_SSO with the role \texttt{ADMIN}. The pricing-policy screen lists the active policy version and the full history of previously published versions. The administrator can create a new draft (rates per role and per zone, with an effective date), validate it through the \texttt{PolicyManager} (overlapping ranges and mandatory fields are caught client-side), and publish it; on publish, the previous version is marked \texttt{SUPERSEDED} and a configuration change is broadcast on the \texttt{ConfigurationBus} so that the Billing service picks up the new rates within seconds. Every change is appended to the audit log together with the administrator's identity, the timestamp and a diff of the old vs.\ new values.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{System_Admin.png}
+    \caption{Demonstration -- Admin Console pricing-policy management with versioning and rollback (FR-13, UC-Admin-01).}
+    \label{fig:demo-admin}
+\end{figure}
+
+% ==========================================================================
+% 14. PUBLIC CODE SOURCE
+% ==========================================================================
+\section{Public Code Source and Demo}
+
+\subsection{Source Code Repository}
+The complete source code of the Smart Parking Management System, including the back-end services, front-end application, IoT gateway prototypes, database schemas and infrastructure configurations, is publicly available on GitHub at:
+
+\begin{center}
+\url{https://github.com/Kevildarknight/hcmut_smart_parking}
+\end{center}
+
+The repository is organised into distinct branches corresponding to the software-development lifecycle (\texttt{main}, \texttt{dev}, \texttt{release-v1.0}) and includes a comprehensive \texttt{README} with setup instructions, API documentation and contribution guidelines. Continuous-integration (CI) pipelines are configured to run automated unit, integration and security tests on every pull request, so reviewers can verify that the change does not regress the test suite before merging.
+
+\subsection{Tools Used and Scope of Generative AI Contribution}
+
+\subsubsection{Development and Design Tools}
+The following tools were employed throughout the software-development lifecycle of the IoT-SPMS:
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+    \item \textbf{Visual Studio Code} -- primary code editor for both the React front-end and the Node.js / Express back-end, with integrated debugging and Git support.
+    \item \textbf{Figma} -- collaborative interface design tool used for wireframes, high-fidelity mock-ups and the clickable prototype of the UI/UX.
+    \item \textbf{Docker \& Docker Compose} -- containerisation of microservices (PostgreSQL, Redis, Mosquitto MQTT broker and the Node.js API), ensuring consistent execution across development, testing and deployment environments.
+    \item \textbf{Kubernetes (K3s)} -- lightweight container orchestration used in the staging environment to manage service scaling, rolling updates and fault tolerance.
+    \item \textbf{Postman} -- API testing and documentation tool used to design, mock and validate RESTful endpoints during development and integration testing.
+    \item \textbf{Mosquitto MQTT Broker} -- lightweight publish/subscribe message broker for real-time IoT device communication (barrier gates, lighting controllers, sensors).
+    \item \textbf{Trello / Jira} -- project management and task-tracking platforms used for sprint planning, backlog refinement and progress monitoring.
+    \item \textbf{LaTeX (with Overleaf)} -- typesetting system used for composing this project report, with collaborative editing through Overleaf.
+    \item \textbf{StarUML / draw.io} -- tools used for drafting and finalising the UML diagrams (use case, sequence, activity, state and deployment).
+\end{itemize}
+
+\subsubsection{Scope of Generative AI Contribution}
+Generative AI tools (large language models) were leveraged to accelerate certain routine tasks while maintaining full human oversight and quality control. The specific areas of AI assistance include:
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+    \item \textbf{Code-generation assistance} -- AI suggested boilerplate code for REST API routing, database-migration scripts, Dockerfile templates and IoT-device communication stubs. All generated code was reviewed, adapted to fit the architectural constraints and thoroughly tested by the development team before integration.
+    \item \textbf{Documentation drafting} -- AI assisted in generating initial drafts for use-case descriptions, sequence-diagram narratives and section introductions (e.g.\ stakeholder benefit summaries). Each output was rigorously revised by domain experts to ensure accuracy, consistency with the system specification and alignment with academic standards.
+    \item \textbf{Diagram initial sketches} -- text-to-diagram AI prototypes were occasionally used to produce preliminary PlantUML code for activity and state diagrams; the scripts were subsequently refined and finalised using draw.io to meet the project-specific notation requirements.
+    \item \textbf{Data-scripting helpers} -- AI helped create data-generation scripts for populating mock databases with synthetic parking records, charging sessions and user activities for performance testing.
+    \item \textbf{Human-review assurance} -- every artefact produced with AI support underwent a mandatory peer-review process by at least two team members. No AI-generated content was incorporated directly into deliverables without validation, refactoring or explicit enhancement by the human authors. The final system design, critical feature implementation, testing and architectural decisions were exclusively performed by the project team.
+\end{itemize}
+
+\end{document}
+%
+% ==========================================================================
+% NOTE: All content after this line is intentionally placed AFTER
+% \end{document} and is therefore IGNORED by LaTeX during compilation.
+% Left here as an archive of the original draft content.
+% ==========================================================================
+%
+
+% ==========================================================================
+% 10. DEVELOPMENT / IMPLEMENTATION VIEW
+% ==========================================================================
+\section{Development / Implementation View}
+The development view shows how the system is decomposed into modules from a developer's standpoint (packages, libraries, build units). It is the primary artefact for staffing planning and for organising the source-code repository. The four functional areas are realised by four cohesive sub-systems described below; each sub-section contains the component diagram and the description of every component it introduces. The same diagram (Figure~\ref{fig:dev-overview}) consolidates the cross-feature view, including the two cross-cutting components (the unified UI client and the shared Data Persistence layer).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{Implementation_view.png}
+    \caption{Overall component diagram for the IoT-SPMS (four feature subsystems plus UI and Data Persistence).}
+    \label{fig:dev-overview}
+\end{figure}
+
+\subsection{Access Parking Facility}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{GateKioskUI} -- presentation layer at the entry/exit kiosk: ``Tap card'' prompt, plate-confirmation panel, ticket preview / fee-summary screen and the barrier-opening animation. Consumes the \texttt{ITapCard}, \texttt{IIssueTicket} and \texttt{IPay} interfaces exposed by \texttt{AccessController}.
+    \item \textbf{AccessController} -- central coordinator for entry/exit. Exposes \texttt{ITapCard}, \texttt{IIssueTicket}, \texttt{IPay} for the kiosks; consumes \texttt{ISsoVerify} (HCMUT\_SSO), \texttt{IOccupancy} (\texttt{OccupancyService}) and \texttt{ITicketStore} (\texttt{TicketingController}) to authenticate the actor, check availability and persist the session.
+    \item \textbf{TicketingController} -- generates a unique ticket id, encodes it as a QR code and persists a \texttt{ParkingSession} (\texttt{ACTIVE}). Provides \texttt{ITicketStore}, \texttt{ISettleTicket} consumed by \texttt{AccessController} (entry) and \texttt{BillingController} (exit). Falls back to the local SQLite buffer on the gateway node when the central server is unreachable (NFR-05).
+    \item \textbf{BarrierActuator} -- thin driver around the physical barrier; provides \texttt{IOpenBarrier} (synchronous open), used by \texttt{AccessController} after a successful tap or payment.
+    \item \textbf{HCMUT\_SSO Adapter} -- integration component mapping the campus SSO contract to the \texttt{ISsoVerify} interface. Includes a local cache to support the offline path (NFR-04, NFR-05).
+\end{itemize}
+
+\subsection{Handle Parking Session}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Time/Scheduler} -- triggers the monthly billing job at the configured cron time. Provides the \texttt{ITrigger} signal consumed by \texttt{BillingController}.
+    \item \textbf{BillingController} -- aggregates parking sessions, computes the fee using the active \texttt{PricingPolicy}, generates an \texttt{Invoice}, and pushes the payment request through the BKPay adapter. Exposes \texttt{IRunBillingCycle}; consumes \texttt{IPolicyLookup} (\texttt{PolicyManager}), \texttt{ISessionQuery} (\texttt{SessionRepository}) and \texttt{IPay} (\texttt{BKPay Adapter}).
+    \item \textbf{PricingPolicy / PolicyManager} -- holds the active and historical policy versions; exposes \texttt{IPolicyLookup} for the billing flow and \texttt{IPolicyAdmin} for the Admin console.
+    \item \textbf{Invoice / InvoiceRepository} -- persists invoice records and their states (\texttt{Pending Payment}, \texttt{Paid}, \texttt{Overdue}); exposes \texttt{IInvoiceStore}.
+    \item \textbf{BKPay Adapter} -- maps the internal payment request to the BKPay API; exposes \texttt{IPay} and a callback channel that updates invoice state on success or failure (with retry-with-back-off on the unreachable branch).
+    \item \textbf{MemberAppUI} -- self-service web/mobile screen where members consult their current session, monthly summary and BKPay deep-link. Consumes \texttt{IInvoiceQuery}, \texttt{ISessionQuery}.
+\end{itemize}
+
+\subsection{Monitor Parking Operation}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Sensor / IoTGateway} -- edge layer publishing slot occupancy and gate events through MQTT (NFR-10). Provides \texttt{ISensorStream} consumed by \texttt{OccupancyController}.
+    \item \textbf{OccupancyController} -- subscribes to the sensor stream, updates the in-memory state, persists to the time-series store and pushes the new aggregate to \texttt{ElectronicSign}. Exposes \texttt{IOccupancy} for queries from \texttt{AccessController}, \texttt{MonitoringController} and the dashboard.
+    \item \textbf{MonitoringController} -- back-end of the operator dashboard. Streams events with role-based filtering, raises alarms (e.g.\ ``sensor offline > 60 s'') and applies operator actions (acknowledge, dispatch, force-open). Exposes \texttt{IEventStream}, \texttt{IApplyAction}.
+    \item \textbf{OperatorDashboardUI} -- live floor map, alarm panel and detail drawer. Consumes \texttt{IEventStream}, \texttt{IApplyAction}; emits authenticated commands to \texttt{MonitoringController}.
+    \item \textbf{ElectronicSign Adapter} -- thin driver for digital signage at gates and intersections; consumes \texttt{IRender(state)} from \texttt{OccupancyController}.
+    \item \textbf{AuditController / AuditLog} -- appends every operator action and override request to a tamper-evident log. Exposes \texttt{IAudit}.
+\end{itemize}
+
+\subsection{Administer System}
+
+\subsubsection{Component Description}
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{AdminConsoleUI} -- web front-end where the administrator manages pricing policies, role mappings, integration configuration and audit reports. Consumes \texttt{IPolicyAdmin}, \texttt{IRoleAdmin}, \texttt{IIntegrationAdmin}, \texttt{IAuditQuery}.
+    \item \textbf{PolicyManager} -- validates a new \texttt{PricingPolicy} draft, versions it, broadcasts the published version on the \texttt{ConfigurationBus} and supports rollback. Exposes \texttt{IPolicyAdmin}.
+    \item \textbf{RoleManager} -- centralises RBAC mappings; exposes \texttt{IRoleAdmin} and \texttt{IRoleCheck} (the latter consumed by every controller's authorisation guard).
+    \item \textbf{IntegrationConfigurator} -- stores the credentials and endpoints for HCMUT\_SSO, HCMUT\_DATACORE and BKPay; exposes \texttt{IIntegrationAdmin} (write) and provides the resolved configuration to the integration adapters.
+    \item \textbf{ConfigurationBus} -- publish/subscribe channel used to broadcast configuration changes (e.g.\ a new pricing version) to every subscriber service.
+    \item \textbf{AuditController / AuditLog} -- shared with the Monitor sub-system; the admin console exposes a dedicated \texttt{IAuditQuery} interface for filtered, role-based read access.
+\end{itemize}
+
+\subsection{Module Source Structure}
+The codebase is organised as a mono-repository with one top-level directory per deployable service. Each module exposes its public contract through a typed interface definition (OpenAPI specification or gRPC \texttt{.proto} file) and contains no compile-time dependency on the internals of any other module. Inter-module communication at runtime uses either synchronous REST/gRPC calls for request--response patterns or asynchronous MQTT messaging for IoT telemetry and event-driven notifications.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Module directory} & \textbf{Maps to component} \\
+        \hline
+        \texttt{access-service}     & AccessController / TicketingController \\ \hline
+        \texttt{billing-service}    & BillingController / PolicyManager      \\ \hline
+        \texttt{occupancy-service}  & OccupancyController / Sensor adapters  \\ \hline
+        \texttt{monitor-service}    & MonitoringController                   \\ \hline
+        \texttt{admin-service}      & RoleManager / IntegrationConfigurator  \\ \hline
+        \texttt{iot-bridge}         & MQTT/CoAP gateway and edge connectors  \\ \hline
+        \texttt{integration-service}& HCMUT\_SSO / DATACORE / BKPay adapters \\ \hline
+        \texttt{ui-web}             & OperatorDashboardUI / AdminConsoleUI   \\ \hline
+        \texttt{ui-mobile}          & MemberAppUI (React Native)             \\ \hline
+    \end{tabular}
+    \caption{Module-to-component mapping}
+\end{table}
+
+% ==========================================================================
+% 11. CLASS DIAGRAM & METHOD DESCRIPTION
+% ==========================================================================
+\section{Class Diagram \& Method Description}
+The class diagram captures the static structure of the logical view: classes, their attributes, operations and relationships (association, aggregation, composition, generalisation, dependency). Each member is shown with its UML \emph{visibility} -- \texttt{+} public, \texttt{-} private, \texttt{\#} protected, \texttt{\textasciitilde} package -- a typed return value where applicable, and a \emph{multiplicity} on every association end (e.g.\ \texttt{1..*} for ``a parking lot has at least one zone''). Aggregation is rendered with the empty-diamond ($\diamond$) and composition with the filled-diamond ($\blacklozenge$); abstract classes / interfaces are shown in italics or with the \texttt{\{abstract\}} constraint. For a system of this size we apply Domain-Driven Design and group classes into bounded contexts that map one-to-one onto the back-end services.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,max height=0.78\textheight,keepaspectratio]{class_diagram.png}
+    \caption{Class diagram of the IoT-SPMS -- entity, boundary and control classes grouped by bounded context.}
+    \label{fig:classdiagram}
+\end{figure}
+
+\noindent The main classes are summarised below.
+\begin{itemize}[leftmargin=*, noitemsep]
+    \item \textbf{Entity classes:} \texttt{User}, \texttt{HcmutMember}, \texttt{Visitor}, \texttt{Vehicle}, \texttt{ParkingLot}, \texttt{ParkingZone}, \texttt{ParkingSlot}, \texttt{ParkingSession}, \texttt{TemporaryTicket}, \texttt{Invoice}, \texttt{PaymentTransaction}, \texttt{PricingPolicy}, \texttt{Role}, \texttt{Gate}, \texttt{Sensor}, \texttt{IoTGateway}, \texttt{ElectronicSign}, \texttt{AuditLog}.
+    \item \textbf{Boundary / interface classes:} \texttt{GateKioskUI}, \texttt{ExitKioskUI}, \texttt{OperatorDashboardUI}, \texttt{AdminConsoleUI}, \texttt{MemberAppUI}, \texttt{SsoClient}, \texttt{DataCoreClient}, \texttt{BkPayClient}, \texttt{MqttAdapter}.
+    \item \textbf{Control classes:} \texttt{AccessController}, \texttt{TicketingController}, \texttt{OccupancyController}, \texttt{BillingController}, \texttt{MonitoringController}, \texttt{AuditController}, \texttt{PolicyManager}.
+\end{itemize}
+
+\subsection{Class and Method Descriptions}
+The table below documents the main public methods for the most representative classes. The full table covering every operation in Figure~\ref{fig:classdiagram} should be added by each member for the class he/she is in charge of.
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+% Use small font + raggedright so long monospace identifiers (e.g. "TicketingController")
+% wrap inside the column instead of overflowing into the next one.
+\small
+\begin{longtable}{%
+    |>{\raggedright\arraybackslash}p{0.22\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.36\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.34\textwidth}|}
+    \hline
+    \textbf{Class} & \textbf{Method signature} & \textbf{Description} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Class} & \textbf{Method signature} & \textbf{Description (Continued)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    \texttt{Access\-Controller} & \texttt{authorize(cardId : String) : AccessResult} & Authenticates the card via \texttt{SsoClient}, validates parking privileges, opens the barrier, and emits a \texttt{GateEvent}. Realises FR-01, FR-02, NFR-01. \\
+    \hline
+    \texttt{Access\-Controller} & \texttt{handleOffline(cardId : String) : AccessResult} & Falls back to the locally-cached snapshot (last successful sync) and queues the event for replay. Realises NFR-05. \\
+    \hline
+    \texttt{Ticketing\-Controller} & \texttt{issueTicket(plate : String, zone : Zone) : TemporaryTicket} & Generates a unique ticket id, creates a \texttt{ParkingSession} with status \texttt{ACTIVE}, prints the QR code, opens the barrier, and updates occupancy. Realises FR-03, UC-03. \\
+    \hline
+    \texttt{Ticketing\-Controller} & \texttt{settleTicket(ticketId : String) : Receipt} & Computes the fee, calls \texttt{BkPayClient}, closes the session and updates occupancy. Realises UC-04. \\
+    \hline
+    \texttt{Occupancy\-Controller} & \texttt{onSensorEvent(e : SensorEvent) : void} & Processes a sensor reading, updates the in-memory state, persists to the time-series store, and pushes the new aggregate to the electronic signs. Realises FR-04, FR-05, FR-07, FR-08. \\
+    \hline
+    \texttt{Billing\-Controller} & \texttt{runMonthlyCycle(date : LocalDate) : BatchResult} & Aggregates parking sessions of all HCMUT members for the cycle, computes the fee using the active \texttt{PricingPolicy}, generates invoices and pushes them to BKPay. Realises FR-11, FR-12, UC-02. \\
+    \hline
+    \texttt{Monitoring\-Controller} & \texttt{streamEvents(filter : Filter) : EventStream} & Subscribes the operator dashboard to the relevant event topics, applies role-based filtering and rate-limits the stream. Realises UC-05. \\
+    \hline
+    \texttt{PolicyManager} & \texttt{updatePricingPolicy(p : PricingPolicy) : void} & Validates the policy, versions it, and broadcasts a configuration change event. Realises FR-13, NFR-08. \\
+    \hline
+    \texttt{AuditController} & \texttt{record(event : DomainEvent) : void} & Appends the event (signed) to the audit log; rejected if the role does not allow the action. Realises FR-15, NFR-11. \\
+    \hline
+\end{longtable}
+\endgroup
+
+% ==========================================================================
+% 12. TEST CASES
+% ==========================================================================
+\section{Test Cases}
+A test case formalises an experiment that confronts the system with a stimulus and checks the observed reaction against an expected one. We focus on the most critical use cases identified earlier and structure each test case using the \emph{ID, Description, Pre-condition, Steps, Expected Result, Actual Result, Status} template. The verdict legend follows the Preference template: \emph{PASS} -- actual result matches the expected result; \emph{FAIL} -- mismatch reported as a defect; \emph{N/T} -- test case not yet executed because the prototype does not yet expose the relevant UI; and \emph{Blocked} -- preconditions could not be set up.
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{longtable}{%
+    |>{\raggedright\arraybackslash}p{0.04\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.13\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.14\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.15\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.16\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.14\textwidth}%
+    |>{\raggedright\arraybackslash}p{0.06\textwidth}|}
+    \hline
+    \textbf{ID} & \textbf{Description} & \textbf{Pre-condition} & \textbf{Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Description} & \textbf{Pre-condition} & \textbf{Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} \textit{(cont.)} \\
+    \hline
+    \endhead
+
+    \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+    TC-01 & Successful HCMUT member entry & Member with valid card; SSO online & 1.~Tap card 2.~Wait for barrier & Barrier opens within 2~s; event logged & Barrier opens in $\sim$1.4~s; event recorded in audit log & Pass \\
+    \hline
+    TC-02 & Card revoked at SSO & Card present in cache but revoked at SSO & 1.~Tap card & ``Access Denied''; barrier closed; alarm in operator dashboard & Card rejected; barrier stays closed; alarm raised on dashboard & Pass \\
+    \hline
+    TC-03 & SSO outage -- offline access & Network to SSO down; cached data $<$24~h & 1.~Tap card 2.~Wait for barrier & Barrier opens; event queued; replayed when SSO is back & Barrier opens via cache; event queued and replayed once SSO restored & Pass \\
+    \hline
+    TC-04 & Visitor receives temporary ticket & Free slots in zone A & 1.~Press ``Get Ticket'' 2.~Confirm plate & Ticket printed with QR; session created; occupancy decremented & QR ticket printed; new \texttt{ACTIVE} session; occupancy $-1$ & Pass \\
+    \hline
+    TC-05 & Visitor pays at exit (success) & Active session for ticket T & 1.~Scan ticket 2.~Pay via BKPay & Fee computed; session closed; barrier opens & Fee computed correctly; session \texttt{COMPLETED}; barrier opens & Pass \\
+    \hline
+    TC-06 & Visitor pays at exit (decline) & Active session, BKPay rejects & 1.~Scan ticket 2.~Pay 3.~Retry $\times3$ & Session moved to PENDING\_PAYMENT; operator notified & Session marked \texttt{PENDING\_PAYMENT}; alarm shown on dashboard & Pass \\
+    \hline
+    TC-07 & Sensor malfunction $>$60~s & Slot~12 sensor offline & 1.~Wait 60~s on dashboard & Slot~12 marked \texttt{stale}; alarm raised in operator dashboard & Slot~12 transitions to \texttt{stale} at 62~s; alarm raised & Pass \\
+    \hline
+    TC-08 & Monthly billing run & Last day of month; sessions present & 1.~Trigger scheduler & Invoices created; BKPay receives requests; status \texttt{Pending Payment} & Invoices generated for all members; BKPay queue populated & Pass \\
+    \hline
+    TC-09 & RBAC -- operator cannot edit pricing & Operator session & 1.~Open admin console & 403 Forbidden; attempt logged in audit & Admin pricing screen returns 403; entry written to audit log & Pass \\
+    \hline
+    TC-10 & Performance -- gate access $<$2~s & 95\textsuperscript{th} percentile load & 1.~Run JMeter scenario 500~RPS & Latency $<$2~s for 95\% of taps (NFR-01) & p95 latency $\approx$1.8~s under 500~RPS; meets NFR-01 & Pass \\
+    \hline
+    TC-11 & Operator force-open barrier & MPO logged in; barrier stuck & 1.~Open IoT panel 2.~Force open & Override executed; audit entry with reason captured & Override executes within 1~s; audit log records staff id and reason & Pass \\
+    \hline
+    TC-12 & Admin updates pricing policy & Admin session; valid draft & 1.~Create draft 2.~Publish & New version active; previous version SUPERSEDED; broadcast to BillingService & New policy active across services within 2~s; audit log updated & Pass \\
+    \hline
+    TC-13 & Admin validation error & Admin session; negative price & 1.~Save draft & HTTP 400; error popup; draft kept open & 400 returned; error message shown; draft preserved & Pass \\
+    \hline
+\end{longtable}
+\endgroup
+
+% ==========================================================================
+% 13. MVP DEMONSTRATION
+% ==========================================================================
+\section{MVP for Project (Working Demonstration)}
+The team developed an MVP using HTML/JavaScript (front-end) and a lightweight Python back-end that hard-codes the illustrative data (no database is required by the project guidelines). The MVP exercises the five primary scenarios (UC-01 entry, UC-01 exit, UC-03 visitor entry, UC-04 visitor payment, UC-05 operator monitoring) and the monthly billing job (UC-02). The screen sequence below documents one full happy path through the system; alternative flows are reproduced in the demo video attached to the submission. Every screen is annotated with the use case it implements, the precondition that triggers the screen, and the post-condition that is observable on the device.
+
+\subsection{Step 1 -- HCMUT Member Entry (UC-01)}
+The HCMUT member walks up to the entry gate and presents their ID card to the RFID reader. The kiosk recognises the card within a few hundred milliseconds, displays a personalised welcome banner that includes the member's role (e.g.\ \emph{Student}, \emph{Faculty}, \emph{Staff}), and triggers a barrier-opening animation as the physical gate is signalled. Behind the scenes, the \texttt{AccessController} calls \texttt{HCMUT\_SSO} for authentication, decrements the available-slot counter on the \texttt{OccupancyService}, and appends a \texttt{GATE\_ENTRY} event to the audit log. The kiosk falls back to the locally cached manifest if \texttt{HCMUT\_SSO} is unreachable (NFR-05), so the gate keeps moving even during a network blip.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Student.png}
+        \caption{Member taps the ID card at the kiosk RFID reader.}
+        \label{fig:demo-step1a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Gate_KIOSK.png}
+        \caption{Kiosk shows the welcome / role banner while the barrier opens.}
+        \label{fig:demo-step1b}
+    \end{subfigure}
+    \caption{Demonstration -- HCMUT member entry via ID card (UC-01 main flow).}
+    \label{fig:demo-member}
+\end{figure}
+
+\subsection{Step 2 -- Visitor Entry, Ticket Issuance and Payment (UC-03, UC-04)}
+A visitor without an HCMUT ID pulls up to the kiosk and presses ``Get Ticket''. The camera captures the licence plate and asks the visitor to confirm it on screen. The \texttt{TicketingController} generates a unique ticket ID, encodes it as a QR code, prints the temporary ticket, and opens a new \texttt{ParkingSession} record in status \texttt{ACTIVE} before signalling the barrier. When the visitor returns at the exit kiosk and scans the QR ticket, the system computes the fee against the active \texttt{PricingPolicy}, displays the amount due on the payment terminal, and offers BKPay~QR, contactless or cash. After the payment terminal returns a success acknowledgement, the session moves to \texttt{COMPLETED}, the barrier opens, and the audit trail receives both the payment record and the exit event.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Visitor_1.png}
+        \caption{Visitor confirms the plate and receives a printed temporary ticket (UC-03).}
+        \label{fig:demo-step2a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \mockupfig{Visitor_2.png}
+        \caption{Visitor pays at the exit kiosk via BKPay QR (UC-04).}
+        \label{fig:demo-step2b}
+    \end{subfigure}
+    \caption{Demonstration -- visitor entry, ticket issuance and payment.}
+    \label{fig:demo-visitor}
+\end{figure}
+
+\subsection{Step 3 -- Member Self-service App (UC-02)}
+HCMUT members can also consult their parking activity from the mobile/web self-service app. The app displays the currently active session (if any), an itemised monthly summary by zone and by day, and a deep-link that opens BKPay pre-populated with the outstanding invoice amount. The monthly billing cycle is run automatically by the Time/Scheduler -- it aggregates the member's sessions, computes the fee, generates an \texttt{Invoice} and pushes the payment request through the BKPay adapter (FR-11, FR-12, UC-02). If BKPay is temporarily unavailable, the invoice is marked \texttt{PENDING\_RETRY} and the billing job retries with an exponential back-off.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Member_App.png}
+    \caption{Demonstration -- member self-service app showing the current session, the monthly summary and the BKPay deep-link.}
+    \label{fig:demo-member-app}
+\end{figure}
+
+\subsection{Step 4 -- Operator Live Monitoring (UC-05)}
+The Parking Operator logs into the dashboard through HCMUT\_SSO. The landing screen renders a live floor map of every parking zone, an event-stream panel that surfaces gate operations and sensor alarms in real time, and a per-slot detail drawer that lets the operator drill down into a single sensor. When an alarm is raised (e.g.\ \emph{``Sensor offline $>$ 60s''} or \emph{``Stuck barrier''}), the affected device is highlighted on the floor map and the operator can acknowledge the alarm, dispatch maintenance, or force-open the barrier. All operator actions are written to the audit log; high-impact actions are gated behind a second-eyes approval from a System Administrator.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{Operator_Portal.png}
+    \caption{Demonstration -- Parking Operator dashboard with live floor map, alarm panel and intervention controls (UC-05).}
+    \label{fig:demo-mpo}
+\end{figure}
+
+\subsection{Step 5 -- System Administrator Configuration (FR-13, UC-Admin-01)}
+The System Administrator opens the Admin Console after authenticating through HCMUT\_SSO with the role \texttt{ADMIN}. The pricing-policy screen lists the active policy version and the full history of previously published versions. The administrator can create a new draft (rates per role and per zone, with an effective date), validate it through the \texttt{PolicyManager} (overlapping ranges and mandatory fields are caught client-side), and publish it; on publish, the previous version is marked \texttt{SUPERSEDED} and a configuration change is broadcast on the \texttt{ConfigurationBus} so that the Billing service picks up the new rates within seconds. Every change is appended to the audit log together with the administrator's identity, the timestamp and a diff of the old vs.\ new values.
+
+\begin{figure}[!htbp]
+    \centering
+    \mockupfig{System_Admin.png}
+    \caption{Demonstration -- Admin Console pricing-policy management with versioning and rollback (FR-13, UC-Admin-01).}
+    \label{fig:demo-admin}
+\end{figure}
+
+% ==========================================================================
+% 14. PUBLIC CODE SOURCE
+% ==========================================================================
+\section{Public Code Source and Demo}
+
+\subsection{Source Code Repository}
+The complete source code of the Smart Parking Management System, including the back-end services, front-end application, IoT gateway prototypes, database schemas and infrastructure configurations, is publicly available on GitHub at:
+
+\begin{center}
+\url{https://github.com/Kevildarknight/hcmut_smart_parking}
+\end{center}
+
+The repository is organised into distinct branches corresponding to the software-development lifecycle (\texttt{main}, \texttt{dev}, \texttt{release-v1.0}) and includes a comprehensive \texttt{README} with setup instructions, API documentation and contribution guidelines. Continuous-integration (CI) pipelines are configured to run automated unit, integration and security tests on every pull request, so reviewers can verify that the change does not regress the test suite before merging.
+
+\subsection{Tools Used and Scope of Generative AI Contribution}
+
+\subsubsection{Development and Design Tools}
+The following tools were employed throughout the software-development lifecycle of the IoT-SPMS:
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+    \item \textbf{Visual Studio Code} -- primary code editor for both the React front-end and the Node.js / Express back-end, with integrated debugging and Git support.
+    \item \textbf{Figma} -- collaborative interface design tool used for wireframes, high-fidelity mock-ups and the clickable prototype of the UI/UX.
+    \item \textbf{Docker \& Docker Compose} -- containerisation of microservices (PostgreSQL, Redis, Mosquitto MQTT broker and the Node.js API), ensuring consistent execution across development, testing and deployment environments.
+    \item \textbf{Kubernetes (K3s)} -- lightweight container orchestration used in the staging environment to manage service scaling, rolling updates and fault tolerance.
+    \item \textbf{Postman} -- API testing and documentation tool used to design, mock and validate RESTful endpoints during development and integration testing.
+    \item \textbf{Mosquitto MQTT Broker} -- lightweight publish/subscribe message broker for real-time IoT device communication (barrier gates, lighting controllers, sensors).
+    \item \textbf{Trello / Jira} -- project management and task-tracking platforms used for sprint planning, backlog refinement and progress monitoring.
+    \item \textbf{LaTeX (with Overleaf)} -- typesetting system used for composing this project report, with collaborative editing through Overleaf.
+    \item \textbf{StarUML / draw.io} -- tools used for drafting and finalising the UML diagrams (use case, sequence, activity, state and deployment).
+\end{itemize}
+
+\subsubsection{Scope of Generative AI Contribution}
+Generative AI tools (large language models) were leveraged to accelerate certain routine tasks while maintaining full human oversight and quality control. The specific areas of AI assistance include:
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+    \item \textbf{Code-generation assistance} -- AI suggested boilerplate code for REST API routing, database-migration scripts, Dockerfile templates and IoT-device communication stubs. All generated code was reviewed, adapted to fit the architectural constraints and thoroughly tested by the development team before integration.
+    \item \textbf{Documentation drafting} -- AI assisted in generating initial drafts for use-case descriptions, sequence-diagram narratives and section introductions (e.g.\ stakeholder benefit summaries). Each output was rigorously revised by domain experts to ensure accuracy, consistency with the system specification and alignment with academic standards.
+    \item \textbf{Diagram initial sketches} -- text-to-diagram AI prototypes were occasionally used to produce preliminary PlantUML code for activity and state diagrams; the scripts were subsequently refined and finalised using draw.io to meet the project-specific notation requirements.
+    \item \textbf{Data-scripting helpers} -- AI helped create data-generation scripts for populating mock databases with synthetic parking records, charging sessions and user activities for performance testing.
+    \item \textbf{Human-review assurance} -- every artefact produced with AI support underwent a mandatory peer-review process by at least two team members. No AI-generated content was incorporated directly into deliverables without validation, refactoring or explicit enhancement by the human authors. The final system design, critical feature implementation, testing and architectural decisions were exclusively performed by the project team.
+\end{itemize}
+
+\end{document}
+test marker 1778483149

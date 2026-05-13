@@ -1,0 +1,131 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{Member list \& Workload}{6}{section*.2}%
+\contentsline {section}{\numberline {1}Project Description}{7}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Preface}{7}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Project Detail Context}{8}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Domain Context}{8}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Overview of IoT-SPMS}{8}{subsubsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.3}Stakeholders and Needs}{9}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Learners (Students, Graduate Students, and Doctoral Candidates)}{9}{subsubsection.1.3.1}%
+\contentsline {paragraph}{\numberline {1.3.1.1}Role.}{9}{paragraph.1.3.1.1}%
+\contentsline {paragraph}{\numberline {1.3.1.2}Needs.}{9}{paragraph.1.3.1.2}%
+\contentsline {subsubsection}{\numberline {1.3.2}Faculty Members and Staff}{10}{subsubsection.1.3.2}%
+\contentsline {paragraph}{\numberline {1.3.2.1}Role.}{10}{paragraph.1.3.2.1}%
+\contentsline {paragraph}{\numberline {1.3.2.2}Needs.}{10}{paragraph.1.3.2.2}%
+\contentsline {subsubsection}{\numberline {1.3.3}Visitors}{10}{subsubsection.1.3.3}%
+\contentsline {paragraph}{\numberline {1.3.3.1}Role.}{10}{paragraph.1.3.3.1}%
+\contentsline {paragraph}{\numberline {1.3.3.2}Needs.}{10}{paragraph.1.3.3.2}%
+\contentsline {subsubsection}{\numberline {1.3.4}Parking Operators}{10}{subsubsection.1.3.4}%
+\contentsline {paragraph}{\numberline {1.3.4.1}Role.}{10}{paragraph.1.3.4.1}%
+\contentsline {paragraph}{\numberline {1.3.4.2}Needs.}{11}{paragraph.1.3.4.2}%
+\contentsline {subsubsection}{\numberline {1.3.5}System Administrators}{11}{subsubsection.1.3.5}%
+\contentsline {paragraph}{\numberline {1.3.5.1}Role.}{11}{paragraph.1.3.5.1}%
+\contentsline {paragraph}{\numberline {1.3.5.2}Needs.}{11}{paragraph.1.3.5.2}%
+\contentsline {subsubsection}{\numberline {1.3.6}IT Department}{11}{subsubsection.1.3.6}%
+\contentsline {paragraph}{\numberline {1.3.6.1}Role.}{11}{paragraph.1.3.6.1}%
+\contentsline {paragraph}{\numberline {1.3.6.2}Needs.}{11}{paragraph.1.3.6.2}%
+\contentsline {subsection}{\numberline {1.4}Benefits}{12}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Benefits for Learners}{12}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Benefits for Faculty Members and Staff}{12}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Benefits for Visitors}{13}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Benefits for Parking Operators}{13}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Benefits for System Administrators}{13}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Benefits for the IT Department}{14}{subsubsection.1.4.6}%
+\contentsline {subsection}{\numberline {1.5}Project Objectives and Scope}{14}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Project Objectives}{14}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Project Scope}{15}{subsubsection.1.5.2}%
+\contentsline {paragraph}{\numberline {1.5.2.1}In-Scope Features.}{15}{paragraph.1.5.2.1}%
+\contentsline {paragraph}{\numberline {1.5.2.2}Out-of-Scope Features.}{15}{paragraph.1.5.2.2}%
+\contentsline {section}{\numberline {2}Functional Requirements}{15}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Access Control \& Offline Operation}{16}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}IoT Data Processing}{16}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Dynamic Guidance \& Real-time Display}{17}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Data Integration \& Billing Platform}{17}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}System Administration \& Traceability}{17}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Non-functional Requirements}{18}{section.3}%
+\contentsline {subsection}{\numberline {3.1}General Non-functional Requirements}{18}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Performance \& Scalability}{18}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Reliability \& Availability}{18}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Security \& Privacy}{19}{subsubsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.2}Other Non-functional Requirements}{19}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Integrability}{19}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Maintainability \& Traceability}{20}{subsubsection.3.2.2}%
+\contentsline {section}{\numberline {4}Use-Case Diagram}{20}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Feature: Access Parking Facility}{20}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}User Story}{20}{subsubsection.4.1.1}%
+\contentsline {paragraph}{\numberline {4.1.1.1}HCMUT Member.}{20}{paragraph.4.1.1.1}%
+\contentsline {paragraph}{\numberline {4.1.1.2}Visitor (Entry).}{21}{paragraph.4.1.1.2}%
+\contentsline {paragraph}{\numberline {4.1.1.3}Visitor (Exit).}{21}{paragraph.4.1.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.2}Use-case Diagram}{21}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Use-case using a Table Format}{21}{subsubsection.4.1.3}%
+\contentsline {paragraph}{\numberline {4.1.3.1}UC-01: Check in / Check out with ID card}{22}{paragraph.4.1.3.1}%
+\contentsline {paragraph}{\numberline {4.1.3.2}UC-03: Issue Temporary Ticket (Visitor Check-in)}{24}{paragraph.4.1.3.2}%
+\contentsline {paragraph}{\numberline {4.1.3.3}UC-04: Process Parking Payment (Visitor Check-out)}{26}{paragraph.4.1.3.3}%
+\contentsline {subsection}{\numberline {4.2}Feature: Handle Parking Session}{27}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}User Story}{27}{subsubsection.4.2.1}%
+\contentsline {paragraph}{\numberline {4.2.1.1}HCMUT Member.}{27}{paragraph.4.2.1.1}%
+\contentsline {paragraph}{\numberline {4.2.1.2}System (Time/Scheduler).}{27}{paragraph.4.2.1.2}%
+\contentsline {subsubsection}{\numberline {4.2.2}Use-case Diagram}{28}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Use-case using a Table Format}{28}{subsubsection.4.2.3}%
+\contentsline {paragraph}{\numberline {4.2.3.1}UC-02: Auto-deduct Monthly Fee}{29}{paragraph.4.2.3.1}%
+\contentsline {subsection}{\numberline {4.3}Feature: Monitor Parking Operation}{30}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}User Story}{30}{subsubsection.4.3.1}%
+\contentsline {paragraph}{\numberline {4.3.1.1}Parking Operator.}{30}{paragraph.4.3.1.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Use-case Diagram}{30}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Use-case using a Table Format}{30}{subsubsection.4.3.3}%
+\contentsline {paragraph}{\numberline {4.3.3.1}UC-05: Monitor Parking Operations (MPO)}{31}{paragraph.4.3.3.1}%
+\contentsline {subsection}{\numberline {4.4}Feature: Administer System}{32}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}User Story}{32}{subsubsection.4.4.1}%
+\contentsline {paragraph}{\numberline {4.4.1.1}System Administrator.}{32}{paragraph.4.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Use-case Diagram}{33}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Use-case using a Table Format}{33}{subsubsection.4.4.3}%
+\contentsline {paragraph}{\numberline {4.4.3.1}UC-Admin-01: Manage Pricing Policy}{34}{paragraph.4.4.3.1}%
+\contentsline {section}{\numberline {5}Activity Diagrams}{35}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Access Parking Facility}{35}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Handle Parking Session}{36}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Monitor Parking Operation}{36}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Administer System}{37}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Sequence Diagrams}{38}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Access Parking Facility}{38}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Handle Parking Session}{41}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Monitor Parking Operation}{41}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Administer System}{42}{subsection.6.4}%
+\contentsline {section}{\numberline {7}State-chart Diagrams}{42}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Access Parking Facility}{43}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Handle Parking Session}{45}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Monitor Parking Operation}{45}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Administer System}{47}{subsection.7.4}%
+\contentsline {section}{\numberline {8}User Interface (UI/UX)}{48}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Authentication}{48}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Access Parking Facility}{48}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Handle Parking Session}{49}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Monitor Parking Operation}{49}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Administer System}{50}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Deployment View}{51}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Backend Infrastructure}{51}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Frontend Client Applications}{52}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Database Layer}{52}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Development / Implementation View}{53}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Access Parking Facility}{53}{subsection.10.1}%
+\contentsline {subsubsection}{\numberline {10.1.1}Component Description}{53}{subsubsection.10.1.1}%
+\contentsline {subsection}{\numberline {10.2}Handle Parking Session}{54}{subsection.10.2}%
+\contentsline {subsubsection}{\numberline {10.2.1}Component Description}{54}{subsubsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.3}Monitor Parking Operation}{55}{subsection.10.3}%
+\contentsline {subsubsection}{\numberline {10.3.1}Component Description}{55}{subsubsection.10.3.1}%
+\contentsline {subsection}{\numberline {10.4}Administer System}{55}{subsection.10.4}%
+\contentsline {subsubsection}{\numberline {10.4.1}Component Description}{55}{subsubsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.5}Module Source Structure}{56}{subsection.10.5}%
+\contentsline {section}{\numberline {11}Class Diagram \& Method Description}{57}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Class and Method Descriptions}{57}{subsection.11.1}%
+\contentsline {section}{\numberline {12}Test Cases}{59}{section.12}%
+\contentsline {section}{\numberline {13}MVP for Project (Working Demonstration)}{61}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Step 1 -- HCMUT Member Entry (UC-01)}{61}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Step 2 -- Visitor Entry, Ticket Issuance and Payment (UC-03, UC-04)}{62}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Step 3 -- Member Self-service App (UC-02)}{62}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Step 4 -- Operator Live Monitoring (UC-05)}{63}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Step 5 -- System Administrator Configuration (FR-13, UC-Admin-01)}{64}{subsection.13.5}%
+\contentsline {section}{\numberline {14}Public Code Source and Demo}{64}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Source Code Repository}{64}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Tools Used and Scope of Generative AI Contribution}{65}{subsection.14.2}%
+\contentsline {subsubsection}{\numberline {14.2.1}Development and Design Tools}{65}{subsubsection.14.2.1}%
+\contentsline {subsubsection}{\numberline {14.2.2}Scope of Generative AI Contribution}{66}{subsubsection.14.2.2}%

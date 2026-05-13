@@ -1,0 +1,16 @@
+\frametitle{Module 4 -- Truy vấn lịch sử bơm}
+\begin{block}{CLI tool: \texttt{tools/pump\_history.py}}
+    \scriptsize
+    \begin{verbatim}
+$ python tools/pump_history.py --limit 30
+- 2026-04-26 18:32:01 | PUMP_ON  | Soil dry 32% < 35%
+- 2026-04-26 18:32:31 | PUMP_OFF | Safety: auto off after 30s (cooldown)
+- 2026-04-26 18:33:45 | PUMP_ON  | Schedule: tưới theo lịch 17:30 (30s)
+...
+    \end{verbatim}
+    \end{block}
+    \begin{figure}
+        \centering
+        \includegraphics[height=2.4cm,keepaspectratio]{fig/fig_m4_mongo_compass.jpg}
+        \caption{MongoDB Atlas Compass -- collection Action\_Logs}
+    \end{figure}
